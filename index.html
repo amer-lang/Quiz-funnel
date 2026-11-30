@@ -2220,7 +2220,11 @@ window.dsFire = window.dsFire || function(name, params, onceKey){
     if(name === 'Lead'){ if(!/^leadbuy_/.test(String(onceKey || ''))) return; }
     else if(name !== 'PageView') return;
   }
-  var eid = 'ds_' + (onceKey || (name + '_' + (window.__dsSeq = (window.__dsSeq||0)+1)));
+  // Events without a once key (PageView) get an id unique to THIS page load. Until Nov 30 every visitor's PageView
+  // carried the same id (ds_PageView_1), and Meta credited a landing page view to only 7% of ad clicks; the three days
+  // (Nov 21-23) a per-load id shipped, it credited 35-80%. Purchase and Lead keep their per-buyer once keys unchanged.
+  window.__dsLoad = window.__dsLoad || (Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
+  var eid = 'ds_' + (onceKey || (name + '_' + window.__dsLoad + '_' + (window.__dsSeq = (window.__dsSeq||0)+1)));
   try { if(onceKey){ window.__dsFired = window.__dsFired || {}; if(window.__dsFired[onceKey]) return; window.__dsFired[onceKey]=1; } } catch(e){}
   (function go(n){ try{ if(typeof window.fbq==='function'){ window.fbq('trackSingle', window.SP_OWN_PIXEL, name, params, { eventID: eid }); return; } }catch(e){} if(n<40){ try{ setTimeout(function(){ go(n+1); }, 250); }catch(e){} } })(0);
 };
