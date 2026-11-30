@@ -42,8 +42,7 @@ const EV_OK = new Set([
   'hire_page_view','late_hire',
   'agent_confirm_open','agent_confirm_close','agent_confirm_other','agent_confirm_ok','agent_confirm_fail',
   // fast post-pay path (FASTPAY): finished in place, on the new path, straight hand-off, and its error beacons
-  'paid_20_inplace','fastpay','handoff_direct','inplace_err','verify_onpaid_err','finalize_retry'
-]);
+  'paid_20_inplace','fastpay','handoff_direct','inplace_err','verify_onpaid_err','finalize_retry', 'post_load_err']);
 const MAX_BATCH = 200, MAX_DAY_EVENTS = 150000, MAX_DAYS_READ = 60, MAX_CHUNK_FETCH = 1500;
 
 let liveCache = null, liveCacheAt = 0; // public live counters, 2-min TTL
