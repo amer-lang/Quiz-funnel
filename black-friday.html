@@ -1182,23 +1182,12 @@ h2.one-line{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}
 .pick-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.16);transition:.3s}
 .pick-dots i.on{background:var(--gold);box-shadow:0 0 8px rgba(255,201,60,.8)}
 
-.halo{
-  position:relative;padding:2.5px;border-radius:25px;margin-bottom:16px;isolation:isolate;
-}
-.halo-ring{position:absolute;inset:0;border-radius:25px;overflow:hidden;z-index:0;pointer-events:none}
-.halo-ring::before{
-  content:'';position:absolute;left:50%;top:50%;width:160%;padding-top:160%;margin:-80% 0 0 -80%;border-radius:50%;
-  background:conic-gradient(from 0deg,#3B82F6,#22C55E,#FFC93C,#3B82F6);
-  animation:haloSpin 3.2s linear infinite;will-change:transform;
-}
-.halo>*:not(.halo-ring){position:relative;z-index:1}
-@keyframes haloSpin{to{transform:rotate(360deg)}}
-@supports not (background:conic-gradient(from var(--ang,0deg),#000,#fff)){
-  .halo{background:linear-gradient(135deg,#3B82F6,#22C55E,#FFC93C)}
-}
+.halo{position:relative;padding:0;border-radius:22px;margin-bottom:16px}
+.halo-ring{display:none}
 .pick-card{
   position:relative;border-radius:22px;overflow:hidden;
   background:linear-gradient(180deg,var(--card-2),var(--card));
+  border:1px solid rgba(255,255,255,.1);
 }
 .pick-card.swap-out{animation:swapOut .28s ease forwards}
 .pick-card.swap-in{animation:swapIn .42s cubic-bezier(.34,1.4,.64,1)}
