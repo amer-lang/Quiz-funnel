@@ -136,7 +136,7 @@ input{font-family:inherit}
    page glow never shows through the side gutters beside the header */
 .topbar::before{
   content:'';position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
-  background:linear-gradient(180deg,var(--bg) 78%,transparent);z-index:-1;pointer-events:none;
+  background:var(--bg);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 10px 28px -16px rgba(0,0,0,.7);z-index:-1;pointer-events:none;
 }
 .hud{display:flex;align-items:center;gap:10px}
 .streak{
@@ -161,7 +161,11 @@ input{font-family:inherit}
    SCREENS
    ============================================================ */
 .stage{flex:1;display:flex;flex-direction:column;position:relative}
-.screen{display:none;flex:1;flex-direction:column;justify-content:center;padding:12px 0 28px}
+.screen{display:none;flex:1;flex-direction:column;justify-content:flex-start;padding:12px 0 28px}
+/* Vertical centring that can never clip: two flexible spacers take the free space when there is room
+   and shrink to nothing when the content is taller than the viewport (Safari gives the screen a fixed
+   height, so justify-content:center used to push the top of the content under the header). */
+.screen::before,.screen::after{content:"";display:block;flex:1 1 0;min-height:0}
 .screen.active{display:flex;animation:screenIn .55s cubic-bezier(.22,1,.36,1)}
 .screen.leaving{animation:screenOut .28s ease forwards}
 .screen.prep{display:flex;visibility:hidden;position:absolute;inset:0;pointer-events:none}
@@ -1466,6 +1470,7 @@ h2.one-line{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start;justify-items:center;
     width:min(980px,calc(100vw - 48px));margin-left:calc(50% - min(490px,50vw - 24px));
   }
+  .screen#s-preview.active::before,.screen#s-preview.active::after{display:none}
   #s-preview>.kicker,#s-preview>.resv-pill,#s-preview>h2,#s-preview>.sub{grid-column:1 / -1;justify-self:center}
   #s-preview>.sub{margin-bottom:14px}
   #s-preview .mock-scene{grid-column:1;grid-row:4 / span 2;align-self:center;max-width:min(480px,calc((100vh - 330px) / .7));margin:0}
@@ -1706,6 +1711,16 @@ h2.one-line{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}
 @keyframes tmPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 .ul-note{margin-top:5px;text-align:center;font-size:.76rem;color:#7CF0A9;font-weight:700}
 #s-unlimited .cta-dock{margin-top:10px}
+/* Landing award badge: one line, gold hairline ring, the real Shopify lockup */
+.award{align-self:center;margin:4px auto 14px;padding:1px;border-radius:999px;position:relative;
+  background:linear-gradient(100deg,#F6D97E 0%,#C9951F 35%,#FFE7A3 55%,#B98312 100%);
+  box-shadow:0 0 0 5px rgba(255,201,60,.06),0 14px 36px -18px rgba(255,201,60,.8)}
+.award-in{display:flex;align-items:center;gap:8px;padding:8px 15px 8px 13px;border-radius:inherit;background:linear-gradient(180deg,#141D30,#0C1322);white-space:nowrap}
+.award-star{color:#F6D97E;font-size:.8rem;line-height:1;text-shadow:0 0 10px rgba(255,201,60,.7)}
+.award-txt{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#F3D27A}
+.award-txt b{font-weight:900;color:#fff;letter-spacing:.02em;font-size:.78rem;margin:0 1px}
+.award-logo{height:17px;width:auto;display:block;margin-top:-1px}
+@media (max-width:360px){.award-txt{font-size:.58rem;letter-spacing:.08em}.award-logo{height:15px}}
 /* Landing: one scrolling row of real product cards (same idea as the home page marquee) */
 .ld-mq{position:relative;overflow:hidden;margin:0 -20px 12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .ld-track{display:flex;gap:10px;width:max-content;padding:2px 0 4px;animation:ldScroll 46s linear infinite;will-change:transform}
@@ -1728,19 +1743,19 @@ h2.one-line{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}
 .ld-caption{font-size:.78rem;color:var(--muted);margin:0 0 12px;text-align:center}
 .ld-caption b{color:var(--text)}
 /* Tuesday timeline */
-.tl{display:flex;flex-direction:column;gap:10px;margin:8px 0 12px;text-align:left}
-.tl-item{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px 14px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.tl{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px;text-align:left}
+.tl-item{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:9px 12px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
 .tl-item.in{opacity:1;transform:none}
-.tl-ico{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,201,60,.1);border:1px solid rgba(255,201,60,.3);font-size:1.1rem}
+.tl-ico{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,201,60,.1);border:1px solid rgba(255,201,60,.3);font-size:1.1rem}
 .tl-time{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .tl-time em{font-style:normal;color:var(--muted);letter-spacing:.06em}
-.tl-text{font-size:.92rem;font-weight:600;color:var(--text);margin-top:3px;line-height:1.35}
+.tl-text{font-size:.88rem;font-weight:600;color:var(--text);margin-top:2px;line-height:1.3}
 .tl-text span{display:block;color:var(--muted);font-weight:500}
-.tl-notif{display:flex;align-items:center;gap:9px;margin-top:8px;padding:8px 10px;border-radius:12px;background:#0f172a;border:1px solid rgba(255,255,255,.08)}
+.tl-notif{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 9px;border-radius:12px;background:#0f172a;border:1px solid rgba(255,255,255,.08)}
 .tl-app{flex:none;width:28px;height:28px;border-radius:7px;background:#96BF48;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.9rem}
 .tl-notif small{display:block;font-size:.66rem;color:var(--muted)}
 .tl-notif b{display:block;font-size:.9rem;color:#7CF0A9}
-.tl-note{margin:0 auto 14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(255,201,60,.5);text-align:center;font-size:.9rem;color:var(--muted);opacity:0;transition:opacity .4s}
+.tl-note{margin:0 auto 10px;padding:9px 12px;border-radius:14px;border:1px dashed rgba(255,201,60,.5);text-align:center;font-size:.86rem;color:var(--muted);opacity:0;transition:opacity .4s}
 .tl-note.in{opacity:1}
 .tl-note b{color:var(--gold)}
 /* Compare */
@@ -1789,13 +1804,22 @@ h2.one-line{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}
 .cost-card.bonus{background:linear-gradient(160deg,rgba(255,201,60,.1),var(--card) 60%);border-color:rgba(255,201,60,.45)}
 .cost-bonus{font-style:normal;font-size:.58rem;font-weight:800;letter-spacing:.1em;color:#1A1200;background:var(--gold);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .cost-card.bonus .cost-per s{color:#FCA5A5}
-#s-cost .cost-card{padding:12px 14px;margin-bottom:9px}
-#s-cost .cost-price{margin:5px 0 2px;font-size:1.7rem}
-#s-cost .cost-top{font-size:.86rem}
-#s-cost .cost-sub{font-size:.75rem;line-height:1.45}
-#s-cost .cost-total{padding:10px 14px}
-#s-cost .ct-num{font-size:2.3rem}
-#s-cost h2{margin-bottom:8px}
+#s-cost .cost-card{padding:10px 12px;margin-bottom:8px}
+#s-cost .cost-price{margin:3px 0 1px;font-size:1.5rem}
+#s-cost .cost-top{font-size:.84rem;line-height:1.35}
+#s-cost .cost-sub{font-size:.74rem;line-height:1.4}
+#s-cost .cost-total{padding:8px 12px;margin:2px 0 8px}
+#s-cost .ct-num{font-size:2rem;line-height:1.1}
+#s-cost .ct-note{font-size:.68rem}
+#s-cost h2{margin-bottom:6px;font-size:clamp(1.25rem,5.6vw,1.6rem)}
+#s-cost .kicker{margin-bottom:6px}
+#s-cost .cost-card.bonus .cost-top{align-items:center}
+#s-cost .cost-card.bonus .cost-top>b{flex:1}
+#s-cost .cost-free{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;line-height:1.05}
+#s-cost .cost-free .gold-text{font-size:1.25rem;font-weight:900}
+#s-cost .cost-free s{font-size:.7rem;color:#FCA5A5;font-weight:700}
+#s-cost .cta-dock{margin-top:2px;padding:6px 0 4px}
+#s-cost .cta-note{margin-top:4px}
 #s-cost .disclaim{font-size:.62rem;line-height:1.35;margin-top:6px}
 #s-cost .kicker{margin-top:6px}
 
@@ -2205,6 +2229,20 @@ h2.one-line{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}
 .cta-dock .cta-note{margin-top:9px}
 .cta-dock .oto-decline{margin-top:10px}
 #s-launch1 .cta-dock{margin-top:8px}
+/* Dropshipping explainer: one-line headline and a tighter stack so the button is on screen on a short phone */
+#s-dropship .ds-h2{font-size:clamp(1.1rem,5.6vw,1.7rem);white-space:nowrap;margin-bottom:8px;letter-spacing:-.01em}
+#s-dropship .sub{font-size:.9rem;line-height:1.45;margin-bottom:12px}
+#s-dropship .flow{margin-bottom:10px}
+#s-dropship .flow-card{padding:9px 12px;margin-bottom:10px}
+#s-dropship .flow-card b{font-size:.9rem;margin-bottom:2px}
+#s-dropship .flow-card p{font-size:.8rem;line-height:1.4}
+#s-dropship .flow-line{min-height:12px}
+#s-dropship .flow-num{width:38px;height:38px;font-size:1.05rem}
+#s-dropship .profit-strip{margin:0 0 10px;padding:9px 10px}
+#s-dropship .kicker{margin-bottom:8px}
+/* Market step: shorter chart so the button is on screen on a short phone */
+#s-market .mk-chart{height:128px}
+#s-market .sub{margin-bottom:10px}
 #s-dropship .cta-dock{margin-top:4px}   /* the explainer is taller than a phone: the button rides the bottom edge from the first frame */
 #s-vsl199 .cta-dock{margin-top:10px} /* CTA hugs the video — no dead gap */
 @media (max-height:760px){
@@ -2345,29 +2383,13 @@ window.spBuyLead = function(txid, key){
 
     <!-- ======================= 0 · LANDING ======================= -->
     <section class="screen active" id="s-landing">
-      <span class="float-coin" style="top:6%;left:6%;animation-delay:0s">🪙</span>
-      <span class="float-coin" style="top:12%;right:8%;animation-delay:1.2s;font-size:1.1rem">💰</span>
       <span class="float-coin" style="bottom:20%;left:10%;animation-delay:2s;font-size:1.2rem">🪙</span>
       <span class="float-coin" style="bottom:14%;right:7%;animation-delay:.6s">💸</span>
 
-      <div class="logo logo-hero">
-        <span class="logo-icon">
-          <svg width="54" height="54" viewBox="0 0 48 48" fill="none">
-            <defs><linearGradient id="lgb" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#3B82F6"/><stop offset="1" stop-color="#22C55E"/>
-            </linearGradient></defs>
-            <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#lgb)"/>
-            <path d="M17 19.5h14l-1.6 13.4a3.2 3.2 0 0 1-3.2 2.8h-4.4a3.2 3.2 0 0 1-3.2-2.8L17 19.5z" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" fill="rgba(255,255,255,.12)"/>
-            <path d="M20 19.5v-2.3a4 4 0 0 1 8 0v2.3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M25.4 22.5 21.6 28h2.7l-1.3 5 4.4-6.4h-2.7l1.6-4.1h-0.9z" fill="#FFC93C" stroke="#FFC93C" stroke-width=".8" stroke-linejoin="round"/>
-          </svg>
-          <span class="logo-spark">✦</span>
-        </span>
-        <span class="logo-word"><span class="logo-name">Sell Products</span><span class="logo-ai">AI</span></span>
-      </div>
-      <div class="logo-tag">find it · build it · sell it</div>
 
-      <div class="kicker gold" style="align-self:center"><span class="dot"></span> AI store builder · Shopify Partner</div>
+      <div class="award" role="img" aria-label="Awarded number one Commerce Coach by Shopify">
+        <div class="award-in"><span class="award-star">★</span><span class="award-txt">Awarded <b>#1</b> Commerce Coach by</span><img class="award-logo" src="img/shopify-logo.webp" alt="Shopify" width="413" height="120"></div>
+      </div>
       <h1>Are You Ready To <span class="grad-text">Sell Products Online?</span></h1>
       <p class="sub">Our AI finds a product people are <strong>already buying</strong>, locks in the supplier and builds the store around it. <strong>You see it before you pay a cent.</strong></p>
 
@@ -2529,7 +2551,7 @@ window.spBuyLead = function(txid, key){
     <!-- ======================= 5b · DROPSHIP EXPLAINER ======================= -->
     <section class="screen" id="s-dropship">
       <div class="kicker green" style="align-self:center">⚡ 20-second masterclass</div>
-      <h2>Dropshipping, explained <span class="grad-text">like you're 5</span></h2>
+      <h2 class="ds-h2">Dropshipping, <span class="grad-text">explained simply</span></h2>
       <p class="sub">You sell the product. Someone else stores it, packs it and ships it. Watch:</p>
 
       <div class="flow">
@@ -2781,21 +2803,19 @@ window.spBuyLead = function(txid, key){
       <h2>Everything it takes to<br><span class="grad-text">open your store:</span></h2>
 
       <div class="cost-card" id="cc1">
-        <div class="cost-top"><span class="cost-ico">🤖</span><b>Us — find your winning product + build your entire store</b></div>
+        <div class="cost-top"><span class="cost-ico">🤖</span><b>Us — find the product + build your store</b></div>
         <div class="cost-price"><span class="gold-text">$20</span><span class="cost-per">one-time</span></div>
-        <p class="cost-sub">You see it <b>fully built before you pay</b>. Don't love it? You never pay a cent.</p>
+        <p class="cost-sub">You see it <b>fully built before you pay</b>. Don't love it? You pay nothing.</p>
       </div>
 
       <div class="cost-card bonus" id="cc1b">
-        <div class="cost-top"><span class="cost-ico">🎬</span><b>Launch Missions training <em class="cost-bonus">BONUS</em></b></div>
-        <div class="cost-price"><span class="gold-text">FREE</span><span class="cost-per"><s>$97</s> · included</span></div>
-        <p class="cost-sub">Step-by-step videos to your first sale — no camera, no ad spend.</p>
+        <div class="cost-top"><span class="cost-ico">🎬</span><b>Launch Missions training <em class="cost-bonus">BONUS</em><span class="cost-sub" style="display:block;font-weight:500">Step-by-step videos to your first sale</span></b><span class="cost-free"><span class="gold-text">FREE</span><s>$97</s></span></div>
       </div>
 
       <div class="cost-card" id="cc2">
-        <div class="cost-top"><span class="cost-ico">🌐</span><b>Shopify — hosts your store, runs checkout, processes every order</b></div>
+        <div class="cost-top"><span class="cost-ico">🌐</span><b>Shopify — hosting, checkout &amp; every order</b></div>
         <div class="cost-price"><span class="grad-text">$1<span class="cost-per" style="font-size:1rem">/mo</span></span><span class="cost-per">your first 3 months</span></div>
-        <p class="cost-sub"><b>Cancel anytime</b>, no contract · paid to Shopify, not us.</p>
+        <p class="cost-sub"><b>Cancel anytime</b> · paid to Shopify, not us.</p>
       </div>
 
       <div class="cost-total" id="ccTotal">
@@ -2804,7 +2824,7 @@ window.spBuyLead = function(txid, key){
         <span class="ct-note">That's the whole thing. No other fees from us — ever.</span>
       </div>
 
-      <button class="cta gold pulse" onclick="go('s-guarantee',{fx:'ripple'})">$21? Let's find my product 🔍</button>
+      <div class="cta-dock"><button class="cta gold pulse" onclick="go('s-guarantee',{fx:'ripple'})">$21? Let's find my product 🔍</button></div>
       <p class="cta-note">The AI will match products to <b>your 5 answers</b></p>
       <p class="disclaim" style="margin-top:8px">After your first 3 months, Shopify's standard hosting is $39/mo — cancel anytime. Your only other costs are ones you choose later (like any advertising you decide to run). Supplier products are paid per-order, only after a customer pays you first. We may earn a commission from Shopify when you sign up through us — at no cost to you.</p>
     </section>
