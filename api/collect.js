@@ -38,7 +38,7 @@ const EV_OK = new Set([
   'resv_expired','resv_restored','checkout_mode','finalize_fail',
   'seo_fail','addons_fail','custom_mode_err','custom_mount_err',
   // AI employees offer
-  'launch_flow','agent_team','agent_view','agent_skip','agent_leave','agent_hire_click','agent_hired','agent_hired_already','agent_hire_fail',
+  'launch_flow','unlimited_view','unlimited_click','unlimited_paid','unlimited_skip','unlimited_fail','agent_team','agent_view','agent_skip','agent_leave','agent_hire_click','agent_hired','agent_hired_already','agent_hire_fail',
   'hire_page_view','late_hire',
   'agent_confirm_open','agent_confirm_close','agent_confirm_other','agent_confirm_ok','agent_confirm_fail',
   // fast post-pay path (FASTPAY): finished in place, on the new path, straight hand-off, and its error beacons

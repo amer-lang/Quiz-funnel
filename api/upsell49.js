@@ -20,7 +20,7 @@ const READ_KEY = guardKey('READ_KEY');
 const RETURN_URL = 'https://www.sellproducts.ai/?upsold49=1&cs={BASE}&upsell_cs={CHECKOUT_SESSION_ID}';
 const SKU_NAME = '10 Custom Image Ads';
 const SKU_DESC = 'Ten ready-to-run image ads (feed + story formats) designed for your store’s product. Delivered digitally.';
-const AMOUNT = 4900; // cents
+const AMOUNT = (function(){ const v = parseInt(process.env.UPSELL_ADS_CENTS || '', 10); return Number.isFinite(v) && v > 0 ? v : 1900; })(); // cents — $19 (UPSELL_ADS_CENTS overrides)
 
 const tax = require('../lib/tax');
 function keys(){

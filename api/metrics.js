@@ -111,7 +111,7 @@ function classify(sessions, pis, refunds){
       // legacy in-checkout bump rode the same session as a 2nd line item
       if(s.metadata.bump === 'unlimited_stores' && amt > 2000) add(m.unlimited39, amt - 2000);
     }
-    else if(ty === 'image_ads_10') add(m.ads49, amt || 4900);
+    else if(ty === 'image_ads_10') add(m.ads49, amt || 1900);
     else if(ty === 'video_ads_5') add(m.video299, amt || 29900);
     else if(ty === 'store_unlock'){ if(amt > 0) add(m.legacy1, amt); }
   }

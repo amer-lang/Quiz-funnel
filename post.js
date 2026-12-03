@@ -154,25 +154,25 @@ function upsellYes(){
         // Charged in one click — celebrate and settle, no checkout UI at all.
         playTada(); confettiBurst(window.innerWidth/2, window.innerHeight*0.4, 120);
         showToast('🎉','You got the 10-ad pack!');
-        window.dsFire && window.dsFire('Purchase', { value: 49, currency: 'USD', txid: j.pi },
+        window.dsFire && window.dsFire('Purchase', { value: UPSELL_ADS_PRICE, currency: 'USD', txid: j.pi },
           'upsell49_' + ((dsBuild && dsBuild.project_id) || j.pi));
         spLog('paid_upsell', (dsBuild && dsBuild.project_id) || '');
         spLead('videoads', j.email || userEmail || null, j.pi); // → AC list 7 (bridge verifies via Stripe)
         try{ localStorage.setItem('spai_ads_cs', j.pi); }catch(e){}
         fetch('/api/adsorder?cs=' + encodeURIComponent(j.pi) + '&make=1').catch(()=>{}); // warm ad #1
         upsellBusy = false;
-        dsFinalize({}); // image ads is the LAST step — settle and land on s-done
+        setTimeout(ulGo, 900); // next: Unlimited AI Stores
         return;
       }
       if(j && j.ok && j.client_secret){
         // saved card couldn't be charged silently → embedded checkout fallback
         upsellBusy = false;
-        if(ub) ub.textContent = 'Yes! Send Me All 10 Ads — $49';
+        if(ub) ub.textContent = 'Yes! Send Me All 10 Ads — $' + UPSELL_ADS_PRICE;
         return dsOpenPay(j.client_secret, j.publishable_key, false);
       }
       throw new Error(j && j.status || 'upsell49');
     })
-    .catch(()=>{ upsellBusy = false; dsFinalize({}); }); // never trap them — settle & continue
+    .catch(()=>{ upsellBusy = false; ulGo(); }); // never trap them — on to the next step
     return;
   }
   // $299 video-ads pack: same proven rail as the $49 — /api/upsell299 charges
@@ -217,7 +217,7 @@ function upsellNo(e){
   if(e) e.preventDefault();
   if(upsellPreviewMode){ showToast('👀','Preview mode — nothing happens'); return; }
   spLog('upsell_decline');
-  if(UPSELL_ADS){ dsFinalize({}); return; } // image ads is the last step — settle the store
+  if(UPSELL_ADS){ ulGo(); return false; } // next: Unlimited AI Stores
   // Legacy VSL decline: settle the sale (unlock the store) and land on the
   // final page with the "set up on Shopify" link. dsFinalize handles it.
   dsFinalize({ upsell: 0 });
@@ -280,7 +280,12 @@ function lsApplyNames(){
    DropStart side configured), otherwise the previous SEO → video → ads sequence. Asked the moment the
    launch screen opens; an unanswered or failed check keeps the previous sequence. */
 let AG_READY = false, agReadyAsked = false, agReadyP = null;
+/* The one-at-a-time AI employee sequence is OFF in the funnel: after the $20 every buyer gets
+   SEO ($29) → 10 image ads ($19) → Unlimited AI Stores ($39) → done. The employees stay available
+   from the members area and the hire page. Flip to true to let /api/hire pick the team sequence again. */
+const SP_TEAM_IN_FUNNEL = false;
 function agCheckReady(){
+  if(!SP_TEAM_IN_FUNNEL){ agReadyAsked = true; AG_READY = false; return (agReadyP = agReadyP || Promise.resolve()); }
   if(agReadyAsked) return agReadyP; agReadyAsked = true;
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
   agReadyP = fetch('/api/hire', { credentials:'same-origin', signal: ctl.signal }).then(r => r.json())
@@ -338,20 +343,20 @@ function lsSeoBuy(btn){
         window.dsFire && window.dsFire('Purchase', { value: 29, currency: 'USD', txid: j.pi }, 'seo_' + (dsPaidCs || ''));
         spLog('paid_seo', (dsBuild && dsBuild.project_id) || '');
       }
-      setTimeout(()=>go('s-vsl199'), 900);
+      setTimeout(()=>go('s-upsell-ads'), 900);
       return;
     }
     // declined / error — never trap them, keep the sequence moving
     spLog('seo_fail', (j && j.status) || '');
     showToast('⚠️','Couldn’t add SEO Boost — continuing');
-    setTimeout(()=>go('s-vsl199'), 700);
+    setTimeout(()=>go('s-upsell-ads'), 700);
   })
-  .catch(()=>{ lsSeoBusy = false; spLog('seo_fail','network'); go('s-vsl199'); });
+  .catch(()=>{ lsSeoBusy = false; spLog('seo_fail','network'); go('s-upsell-ads'); });
 }
 function lsSeoSkip(e){
   if(e) e.preventDefault();
   spLog('seo_skip');
-  go('s-vsl199');
+  go('s-upsell-ads');
   return false;
 }
 
@@ -702,7 +707,7 @@ function dsResumeAfterUpsell49(){
       .then(r=>r.json())
       .then(j=>{
         if(!(j && j.paid)) return; // unpaid bounce-back → just settle the store below
-        window.dsFire && window.dsFire('Purchase', { value: 49, currency: 'USD', txid: ucs },
+        window.dsFire && window.dsFire('Purchase', { value: UPSELL_ADS_PRICE, currency: 'USD', txid: ucs },
           'upsell49_' + ((dsBuild && dsBuild.project_id) || ucs));
         spLog('paid_upsell', (dsBuild && dsBuild.project_id) || '');
         spLead('videoads', j.email || null, ucs); // → AC list 7 (bridge verifies via Stripe)
@@ -714,7 +719,7 @@ function dsResumeAfterUpsell49(){
       })
       .catch(()=>{});
   }
-  dsFinalize({}); // $49 was the last step — unlock + land on s-done
+  ulGo(); // next: Unlimited AI Stores (the return leg lands there, then finalize)
   return true;
 }
 
@@ -921,6 +926,68 @@ function runDone(){
 }
 
 
+
+/* ============================================================
+   UNLIMITED AI STORES — $39 once, every store after this one is free. After the image ads, before go-live.
+   Same rail as the launch add-ons (/api/addons, card on file); the purchase carries metadata.unlimited=1,
+   which is what the free-reclaim path recognises.
+   ============================================================ */
+const UL = { price: 39, busy:false, paid:false, entered:false, timers:[] };
+function ulGo(){
+  if(current === 's-paywait'){ // return leg: swap the loader for the step without touching the landing screen
+    document.getElementById('s-paywait').classList.remove('active');
+    document.getElementById('s-unlimited').classList.add('active');
+    current = 's-unlimited'; setBar('s-unlimited'); updateBack(); onEnter('s-unlimited'); return;
+  }
+  go('s-unlimited');
+}
+function ulEnter(){
+  lsApplyNames();
+  try{ const p = agProduct(); const img = document.getElementById('ulMineImg');
+    if(img && p){ if(p.image && /^(https:\/\/|img\/)/.test(p.image)){ img.innerHTML = '<img src="' + p.image.replace(/"/g,'') + '" alt="">'; } else if(p.emoji){ img.textContent = p.emoji; } }
+    const nm = document.getElementById('ulMineName'); if(nm && p && p.name) nm.textContent = p.name;
+    const br = document.getElementById('ulMineBrand'); const bn = document.querySelector('#ulMine .lsSlug'); if(br && bn && bn.textContent && bn.textContent !== 'yourstore') br.textContent = bn.textContent.replace(/-/g,' ').replace(/\b\w/g, c => c.toUpperCase());
+    const pr = document.getElementById('ulMinePrice'); if(pr && p && p.price) pr.textContent = Number(p.price).toFixed(2); }catch(e){}
+  try{ spLog('unlimited_view'); }catch(e){}
+  if(UL.entered) return; UL.entered = true;
+  const cards = [...document.querySelectorAll('#ulStage .ul-card')];
+  cards.forEach((c, i) => UL.timers.push(setTimeout(() => { c.classList.add('in'); if(i > 0) c.classList.add('building'); try{ playPop(1 + i * .1); }catch(e){} }, 150 + i * 220)));
+  cards.slice(1).forEach((c, i) => UL.timers.push(setTimeout(() => { c.classList.remove('building'); c.classList.add('live'); const b = c.querySelector('.ul-badge'); if(b) b.textContent = 'LIVE'; try{ playPop(1.3 + i * .1); }catch(e){} }, 1500 + i * 650)));
+  UL.timers.push(setTimeout(() => { document.getElementById('ulMore').classList.add('in'); document.getElementById('ulMath').classList.add('in'); try{ playDing(); vibrate([15, 40, 15]); }catch(e){} }, 1500 + 3 * 650 + 100));
+}
+function ulDone(){ dsFinalize({}); }
+function ulNo(e){
+  if(e) e.preventDefault();
+  try{ spLog('unlimited_skip'); }catch(e2){}
+  ulDone(); return false;
+}
+function ulYes(btn){
+  if(UL.paid) return ulDone();
+  try{ spLog('unlimited_click'); }catch(e){}
+  if(upsellPreviewMode){ showToast('👀', 'Preview — Unlimited AI Stores would be added here for $' + UL.price + ' one-time.'); return; }
+  if(UL.busy) return; UL.busy = true;
+  btn.disabled = true; btn.textContent = 'Unlocking… ⏳';
+  const reset = () => { UL.busy = false; btn.disabled = false; btn.textContent = 'Unlock Unlimited Stores — $' + UL.price + ' ♾️'; };
+  initAudio(); playCoin();
+  fetch('/api/addons', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ cs: dsPaidCs || '', items: ['unlimited_stores'] }) })
+  .then(r => r.json())
+  .then(j => {
+    if(j && j.ok && (j.charged || j.already)){
+      UL.paid = true; UL.busy = false;
+      try{ playTada(); flashPulse(); coinRain(1400); confettiBurst(window.innerWidth / 2, window.innerHeight * .35, 110); }catch(e){}
+      if(j.charged){
+        window.dsFire && window.dsFire('Purchase', { value: (j.amount ? j.amount / 100 : UL.price), currency: 'USD', txid: j.pi }, 'addons_' + (dsPaidCs || ''));
+        spLog('unlimited_paid', (dsBuild && dsBuild.project_id) || '');
+      } else spLog('unlimited_paid', 'already');
+      try{ localStorage.setItem('spai_unlimited', '1'); }catch(e){}
+      btn.textContent = 'Unlimited unlocked ✓';
+      showToast('♾️', 'Unlimited stores unlocked — come back anytime!');
+      setTimeout(ulDone, 1300); return;
+    }
+    spLog('unlimited_fail', (j && j.status) || ''); showToast('⚠️', 'Couldn’t add that right now — continuing to go-live'); reset(); setTimeout(ulDone, 600);
+  })
+  .catch(() => { spLog('unlimited_fail', 'network'); reset(); ulDone(); });
+}
 /* ============================================================
    AI EMPLOYEES — Maya, Leo, Nora and Sam, offered one at a time after the
    launch sequence (the Nov 2 design on the current palette; same four

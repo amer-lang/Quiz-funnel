@@ -314,7 +314,7 @@ h2.one-line{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}
   width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);
   display:flex;align-items:center;justify-content:center;font-size:.85rem;
   background:linear-gradient(135deg,#1E3A8A,#155E38);margin-left:-9px;
-}
+;position:relative;overflow:hidden}
 .av:first-child{margin-left:0}
 .avatars p{font-size:.78rem;color:var(--muted)}
 .avatars b{color:var(--text)}
@@ -1397,19 +1397,31 @@ h2.one-line{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}
 .offer{position:relative;background:linear-gradient(160deg,rgba(255,201,60,.09),var(--card) 55%);border:1px solid rgba(255,201,60,.38);border-radius:var(--radius);padding:13px 14px 12px;margin:4px 0 8px;text-align:left;box-shadow:0 0 46px -14px rgba(255,201,60,.4),inset 0 1px 0 rgba(255,255,255,.04)}
 .offer-title{text-align:center;font-size:.62rem;font-weight:800;letter-spacing:.16em;color:var(--gold);margin-bottom:6px}
 .offer-title #offerBrand{color:var(--text)}
-.offer-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);opacity:0;transform:translateX(-12px)}
+.offer-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);opacity:0;transform:translateX(-12px)}
 .screen.active .offer-row{animation:offerIn .5s cubic-bezier(.22,1,.36,1) both}
 .offer-row:nth-child(2){animation-delay:.9s}.offer-row:nth-child(3){animation-delay:1.15s}.offer-row:nth-child(4){animation-delay:1.4s}
 .offer-row:nth-child(5){animation-delay:1.65s}.offer-row:nth-child(6){animation-delay:1.9s}.offer-row:nth-child(7){animation-delay:2.15s}
 .offer-row .ic{width:30px;height:30px;border-radius:9px;background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.18);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex:none}
 .offer-row .tx{flex:1;min-width:0}
-.offer-row .tx b{display:block;font-size:.82rem;font-weight:800;line-height:1.25}
+.offer-row .tx b{display:block;font-size:.8rem;font-weight:800;line-height:1.22}
 .offer-row .tx b span{color:var(--gold)}
-.offer-row .tx span{display:block;font-size:.64rem;color:var(--muted);line-height:1.35;margin-top:1px}
+.offer-row .tx span{display:block;font-size:.63rem;color:var(--muted);line-height:1.3;margin-top:1px}
 .offer-row .val{font-weight:800;font-size:.82rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;text-decoration:line-through;text-decoration-color:rgba(248,113,113,.7)}
 .offer-row .val.inc{text-decoration:none;color:var(--green);font-size:.6rem;letter-spacing:.08em}
 .offer-row .val.gold{text-decoration:none;background:var(--grad-money);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:.95rem}
-.offer-total{display:flex;justify-content:space-between;align-items:baseline;padding:10px 2px 2px;font-size:.78rem;color:var(--muted);font-weight:700;opacity:0}
+.offer-total{display:flex;justify-content:space-between;align-items:baseline;padding:9px 2px 0;font-size:.8rem;color:var(--muted);font-weight:700;opacity:0}
+.offer-total b{font-size:1.45rem;font-weight:900;letter-spacing:-.02em;background:var(--grad-money);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.offer-row.bonus{background:linear-gradient(90deg,rgba(255,201,60,.1),transparent);margin:0 -6px;padding-left:6px;padding-right:6px;border-radius:10px;border-bottom:0}
+.offer-row .tx b em{font-style:normal;font-size:.56rem;font-weight:800;letter-spacing:.1em;color:#1A1200;background:var(--gold);border-radius:999px;padding:2px 7px;margin-left:5px;vertical-align:middle}
+.offer-row .tx span .eq{display:inline;color:var(--gold);font-size:.66rem}
+.offer-row .val.free{text-decoration:none;color:var(--gold);font-size:.86rem;text-align:right}
+.offer-row .val.free small{display:block;font-size:.58rem;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(248,113,113,.7);font-weight:700}
+.resv-pill{display:inline-flex;align-items:center;gap:8px;align-self:center;padding:5px 6px 5px 12px;border-radius:999px;background:#fff;color:#0f172a;font-size:.8rem;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:screenIn .5s ease both}
+.resv-pill b{background:#EF4444;color:#fff;border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums;font-size:.8rem}
+#s-preview .mock-scene{margin-bottom:2px;max-width:336px}
+#s-preview .offer{margin-top:0}
+#claimBar .price-slash{display:none}
+.claim-bar{padding-top:10px}
 .screen.active .offer-total{animation:offerIn .5s cubic-bezier(.22,1,.36,1) 2.4s both}
 .offer-total s{color:#F87171;font-weight:800;font-size:1rem}
 .offer-today{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:9px 12px;border-radius:14px;background:rgba(255,201,60,.1);border:1px solid rgba(255,201,60,.42);opacity:0;transform:scale(.96)}
@@ -1454,13 +1466,13 @@ h2.one-line{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start;justify-items:center;
     width:min(980px,calc(100vw - 48px));margin-left:calc(50% - min(490px,50vw - 24px));
   }
-  #s-preview>.kicker,#s-preview>h2,#s-preview>.sub{grid-column:1 / -1}
+  #s-preview>.kicker,#s-preview>.resv-pill,#s-preview>h2,#s-preview>.sub{grid-column:1 / -1;justify-self:center}
   #s-preview>.sub{margin-bottom:14px}
   #s-preview .mock-scene{grid-column:1;grid-row:4 / span 2;align-self:center;max-width:min(480px,calc((100vh - 330px) / .7));margin:0}
   #s-preview .engine{grid-column:2;grid-row:4;align-self:end;width:100%;max-width:440px;margin:0 0 12px}
   #s-preview .stack-line{grid-column:2;grid-row:5;align-self:start;max-width:440px;justify-content:center}
   #s-preview .offer{grid-column:2;grid-row:4 / span 2;align-self:center;width:100%;max-width:440px;margin:0}
-  #s-preview .offer + .disclaim{grid-column:1 / -1}
+  #s-preview .offer + .disclaim{grid-column:1 / -1;grid-row:6;max-width:760px;margin-top:10px}
 }
 @media (max-height:880px){
   #s-preview h2{font-size:1.22rem}
@@ -1645,6 +1657,147 @@ h2.one-line{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}
   transition:color .15s,background .15s;
 }
 .oto-decline:hover,.oto-decline:active{color:#fff;text-decoration-color:#fff;background:rgba(255,255,255,.05)}
+/* Upsell steps: the "no" is plain text under the gold button, readable at a glance, with a tap-sized hit area. */
+.oto-no{display:block;margin:6px auto 0;padding:12px 16px;text-align:center;
+  color:#CBD5E1;font-size:.95rem;font-weight:600;text-decoration:none;border-radius:12px;transition:color .15s,background .15s}
+.oto-no:hover,.oto-no:active{color:#fff;background:rgba(255,255,255,.05)}
+#s-upsell-ads .ads-hello{display:none}
+/* Unlimited stores: four small storefronts, the buyer's live one and three the AI builds while they watch. */
+.ul-stage{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:440px;margin:0 auto;padding:0 2px 22px}
+.ul-card{position:relative;border-radius:12px;overflow:hidden;background:#fff;color:#0f172a;aspect-ratio:9/17.6;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .4s,transform .4s}
+.ul-card.in{opacity:1;transform:none}
+.ul-top{display:flex;align-items:center;gap:3px;padding:4px 5px;background:#0f172a}
+.ul-top i{width:4px;height:4px;border-radius:50%;background:#64748B;flex:none}.ul-top i:nth-child(1){background:#FF5F57}.ul-top i:nth-child(2){background:#FEBC2E}.ul-top i:nth-child(3){background:#28C840}
+.ul-url{font-size:.4rem;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:2px}
+.ul-nav{background:var(--acc,#2F6FED);color:#fff;font-size:.46rem;font-weight:800;letter-spacing:.02em;text-align:center;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ul-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ul-body{padding:4px 5px 0;text-align:left}
+.ul-name{font-size:.46rem;font-weight:800;color:#0f172a;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ul-stars{font-size:.4rem;color:#F59E0B;letter-spacing:.04em;margin-top:1px}
+.ul-price s{font-size:.44rem;color:#94A3B8;font-weight:600;margin-left:1px}
+.ul-btn{margin-top:3px;background:var(--acc,#2F6FED);color:#fff;border-radius:5px;font-size:.42rem;font-weight:800;text-align:center;padding:3px 2px}
+.ul-img{display:flex;align-items:center;justify-content:center;height:40%;font-size:1.9rem;background:linear-gradient(135deg,#EEF2FF,#F0FDF4);overflow:hidden}
+.ul-line{height:5px;border-radius:3px;background:#E2E8F0;margin:6px 6px 0}
+.ul-line.w70{width:70%}.ul-line.w45{width:45%}
+.ul-price{margin:2px 0 0;font-size:.6rem;font-weight:800;color:#0f172a}
+.ul-badge{position:absolute;left:auto;right:3px;top:30px;text-align:center;font-size:.44rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 4px;border-radius:999px;background:#FFC93C;color:#1A1200;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ul-card.live .ul-badge{background:#22C55E;color:#04210f}
+.ul-card.mine .ul-badge{background:#22C55E;color:#04210f}
+.ul-prog{position:absolute;left:0;right:0;top:26px;height:3px;background:rgba(255,201,60,.25);z-index:2}
+.ul-prog i{display:block;height:100%;width:0;background:#FFC93C;transition:width 1.1s linear}
+.ul-card.building .ul-prog i{width:100%}
+.ul-card.building .ul-img{animation:ulShimmer 1.1s linear infinite;background:linear-gradient(90deg,#EEF2FF 25%,#fff 50%,#EEF2FF 75%);background-size:200% 100%}
+.ul-card.building .ul-img img,.ul-card.building .ul-body{opacity:0;transition:opacity .5s}
+.ul-card.live .ul-img img,.ul-card.live .ul-body{opacity:1;transition:opacity .5s}
+@keyframes ulShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.ul-card.live .ul-prog{display:none}
+.ul-more{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;font-size:.7rem;font-weight:700;color:var(--muted);opacity:0;transition:opacity .4s}
+.ul-more.in{opacity:1}
+.ul-math{max-width:440px;margin:4px auto 0;padding:10px 14px 9px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.ul-math.in{opacity:1;transform:none}
+.ul-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;font-size:.86rem;color:var(--muted);font-weight:600}
+.ul-row b{color:var(--text);font-weight:800}
+.ul-row s{color:#FCA5A5;font-weight:700;margin-right:4px}
+.ul-row em{font-style:normal;color:#7CF0A9}
+.ul-row.big{border-top:1px dashed var(--line-strong);margin-top:4px;padding-top:9px;color:var(--text);font-size:.95rem}
+.ul-row.big b{color:var(--gold);font-size:1.4rem;line-height:1}
+.ul-row.big b small{font-size:.7rem;color:var(--muted);font-weight:700;margin-left:2px}
+.ul-math.in .ul-row.big b{animation:tmPop .5s cubic-bezier(.34,1.56,.64,1) .1s both}
+@keyframes tmPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.ul-note{margin-top:5px;text-align:center;font-size:.76rem;color:#7CF0A9;font-weight:700}
+#s-unlimited .cta-dock{margin-top:10px}
+/* Landing: one scrolling row of real product cards (same idea as the home page marquee) */
+.ld-mq{position:relative;overflow:hidden;margin:0 -20px 12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.ld-track{display:flex;gap:10px;width:max-content;padding:2px 0 4px;animation:ldScroll 46s linear infinite;will-change:transform}
+@keyframes ldScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ld-track{animation:none}}
+.pc{width:156px;flex:none;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 26px -14px rgba(0,0,0,.7);text-align:left}
+.pc-img{position:relative;height:96px;background:#0f172a}
+.pc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-sup{position:absolute;top:6px;left:6px;font-size:.5rem;font-weight:800;color:#7CF0A9;background:rgba(7,11,21,.78);border:1px solid rgba(34,197,94,.35);padding:2px 6px;border-radius:99px;letter-spacing:.02em}
+.pc-body{padding:6px 9px 7px}
+.pc-name{font-size:.68rem;font-weight:800;color:var(--text);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.pc-row{display:flex;justify-content:space-between;align-items:baseline;font-size:.6rem;color:var(--muted);padding:2px 0;border-top:1px dashed rgba(255,255,255,.07)}
+.pc-row b{color:var(--text);font-weight:700}.pc-row b.g{color:var(--gold)}
+.pc-row em{font-style:normal;font-weight:800;color:#7CF0A9;background:rgba(34,197,94,.12);padding:1px 6px;border-radius:99px}
+/* Landing: four storefronts built this week */
+.ld-stores{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:356px;margin:4px auto 8px}
+.ld-stores .ul-card{opacity:1;transform:none;animation:ldIn .7s cubic-bezier(.22,1,.36,1) both}
+.ld-stores .ul-card:nth-child(2){animation-delay:.1s}.ld-stores .ul-card:nth-child(3){animation-delay:.2s}.ld-stores .ul-card:nth-child(4){animation-delay:.3s}
+@keyframes ldIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.ld-caption{font-size:.78rem;color:var(--muted);margin:0 0 12px;text-align:center}
+.ld-caption b{color:var(--text)}
+/* Tuesday timeline */
+.tl{display:flex;flex-direction:column;gap:10px;margin:8px 0 12px;text-align:left}
+.tl-item{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px 14px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.tl-item.in{opacity:1;transform:none}
+.tl-ico{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,201,60,.1);border:1px solid rgba(255,201,60,.3);font-size:1.1rem}
+.tl-time{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.tl-time em{font-style:normal;color:var(--muted);letter-spacing:.06em}
+.tl-text{font-size:.92rem;font-weight:600;color:var(--text);margin-top:3px;line-height:1.35}
+.tl-text span{display:block;color:var(--muted);font-weight:500}
+.tl-notif{display:flex;align-items:center;gap:9px;margin-top:8px;padding:8px 10px;border-radius:12px;background:#0f172a;border:1px solid rgba(255,255,255,.08)}
+.tl-app{flex:none;width:28px;height:28px;border-radius:7px;background:#96BF48;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.tl-notif small{display:block;font-size:.66rem;color:var(--muted)}
+.tl-notif b{display:block;font-size:.9rem;color:#7CF0A9}
+.tl-note{margin:0 auto 14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(255,201,60,.5);text-align:center;font-size:.9rem;color:var(--muted);opacity:0;transition:opacity .4s}
+.tl-note.in{opacity:1}
+.tl-note b{color:var(--gold)}
+/* Compare */
+.cmpx{display:grid;grid-template-columns:1fr 1.15fr;gap:10px;align-items:start;margin:10px 0 12px;text-align:left}
+.cmp-col{position:relative;border-radius:16px;padding:12px 12px 6px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.cmp-col.in{opacity:1;transform:none}
+.cmp-col.old{background:rgba(248,113,113,.06);border:1px solid rgba(248,113,113,.25)}
+.cmp-col.new{background:rgba(255,201,60,.08);border:1px solid rgba(255,201,60,.5);box-shadow:0 0 40px -14px rgba(255,201,60,.6)}
+.cmp-head{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.cmp-col.old .cmp-head{color:#FCA5A5}.cmp-col.new .cmp-head{color:var(--gold)}
+.cmp-row{padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
+.cmp-row small{display:block;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.cmp-row s{color:#FCA5A5;font-size:.86rem;font-weight:600}
+.cmp-row b{color:var(--text);font-size:.88rem;font-weight:700;line-height:1.3}
+.cmp-win{position:absolute;top:-12px;left:50%;transform:translateX(-50%) scale(.6);opacity:0;white-space:nowrap;font-size:.62rem;font-weight:900;letter-spacing:.12em;padding:4px 10px;border-radius:999px;background:var(--gold);color:#1A1200;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.cmp-col.won .cmp-win{opacity:1;transform:translateX(-50%) scale(1)}
+/* Proof */
+.pf-card{display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+.pf-avs{display:flex}
+.pf-avs span{width:48px;height:48px;border-radius:50%;background:var(--card-2);border:2px solid var(--bg);box-shadow:0 0 0 1.5px rgba(255,201,60,.6);display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-left:-12px;opacity:0;transform:scale(.6);transition:opacity .3s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.pf-avs span:first-child{margin-left:0}
+.pf-avs span{position:relative;overflow:hidden}
+.pf-avs img,.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pf-avs span.in{opacity:1;transform:none}
+.pf-num{font-size:1.8rem;font-weight:900;color:var(--gold);letter-spacing:-.02em}
+.pf-live{display:inline-flex;align-items:center;gap:8px;align-self:center;padding:8px 14px;border-radius:999px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);font-size:.84rem;color:var(--muted);opacity:0;transition:opacity .4s;margin-bottom:14px}
+.pf-live.in{opacity:1}
+.pf-live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blip 1.4s ease infinite}
+.pf-live b{color:var(--text)}
+.pf-quote{background:#fff;color:#0f172a;border-radius:14px;padding:12px 14px;font-size:.84rem;line-height:1.4;margin:0 0 14px;text-align:left}
+/* Market */
+.mk-chart{position:relative;height:150px;margin:8px 0 6px}
+.mk-chart svg{width:100%;height:100%;overflow:visible}
+.mk-here{position:absolute;left:12%;top:58%;font-size:.62rem;font-weight:800;letter-spacing:.14em;padding:5px 10px;border-radius:999px;background:rgba(255,201,60,.14);border:1px solid rgba(255,201,60,.55);color:var(--gold);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.mk-here.in{opacity:1;transform:none}
+.mk-end{position:absolute;right:-6px;top:-10px;text-align:center;opacity:0;transform:scale(.7);transition:opacity .4s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.mk-end.in{opacity:1;transform:none}
+.mk-end small{display:block;font-size:.62rem;letter-spacing:.14em;color:var(--muted)}
+.mk-end b{display:inline-block;font-size:1.5rem;font-weight:900;color:var(--gold);border:2px solid #EF4444;border-radius:999px;padding:0 10px;line-height:1.25;background:rgba(11,18,32,.92)}
+.mk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:6px 0 4px}
+.mk-stats div{text-align:center;padding:6px 4px;border-left:1px solid var(--line)}
+.mk-stats div:first-child{border-left:0}
+.mk-stats b{display:block;font-size:1.3rem;font-weight:900;color:var(--gold)}
+.mk-stats small{display:block;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px;line-height:1.3}
+/* Cost: the free bonus */
+.cost-card.bonus{background:linear-gradient(160deg,rgba(255,201,60,.1),var(--card) 60%);border-color:rgba(255,201,60,.45)}
+.cost-bonus{font-style:normal;font-size:.58rem;font-weight:800;letter-spacing:.1em;color:#1A1200;background:var(--gold);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.cost-card.bonus .cost-per s{color:#FCA5A5}
+#s-cost .cost-card{padding:12px 14px;margin-bottom:9px}
+#s-cost .cost-price{margin:5px 0 2px;font-size:1.7rem}
+#s-cost .cost-top{font-size:.86rem}
+#s-cost .cost-sub{font-size:.75rem;line-height:1.45}
+#s-cost .cost-total{padding:10px 14px}
+#s-cost .ct-num{font-size:2.3rem}
+#s-cost h2{margin-bottom:8px}
+#s-cost .disclaim{font-size:.62rem;line-height:1.35;margin-top:6px}
+#s-cost .kicker{margin-top:6px}
 
 /* ---- image-ads upsell ($49 · 10 ad mockups built from their product) ---- */
 .ads-hello{display:flex;align-items:flex-start;gap:9px;background:rgba(255,201,60,.09);border:1px solid rgba(255,201,60,.4);border-radius:13px;padding:11px 14px;font-size:.8rem;color:#C6D2EA;line-height:1.5;animation:helloPulse 2.2s ease-in-out infinite}
@@ -2214,22 +2367,18 @@ window.spBuyLead = function(txid, key){
       </div>
       <div class="logo-tag">find it · build it · sell it</div>
 
-      <div class="kicker gold" style="align-self:center"><span class="dot"></span> AI store builder · live now</div>
+      <div class="kicker gold" style="align-self:center"><span class="dot"></span> AI store builder · Shopify Partner</div>
       <h1>Are You Ready To <span class="grad-text">Sell Products Online?</span></h1>
-      <p class="sub">Sell a product people are already buying. Our AI finds it out of <strong>10,000,000+ products</strong>, locks in the supplier, and builds the <strong>one-product store</strong> that sells it, so all you do is launch. You see it <span class="hl">before you pay a cent</span>.</p>
+      <p class="sub">Our AI finds a product people are <strong>already buying</strong>, locks in the supplier and builds the store around it. <strong>You see it before you pay a cent.</strong></p>
 
-      <div class="proof-row">
-        <div class="proof"><b class="blue">10M+</b><span>products scanned</span></div>
-        <div class="proof"><b class="green">2,400+</b><span>stores built</span></div>
-        <div class="proof"><b class="gold">$20</b><span>to go live</span></div>
-      </div>
+      <div class="ld-mq" aria-hidden="true"><div class="ld-track"><div class="pc"><div class="pc-img"><img src="img/products/sleep.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Sleep Sound Machine</div><div class="pc-row"><span>Supplier cost</span><b>$14.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$44.99</b></div><div class="pc-row"><span>Margin</span><em>67%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/puppy.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Puppy Night Light</div><div class="pc-row"><span>Supplier cost</span><b>$12.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$38.99</b></div><div class="pc-row"><span>Margin</span><em>67%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/vacuum.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Handheld Car Vacuum</div><div class="pc-row"><span>Supplier cost</span><b>$13.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$41.99</b></div><div class="pc-row"><span>Margin</span><em>67%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/jellyfish.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Jellyfish Lamp + Speaker</div><div class="pc-row"><span>Supplier cost</span><b>$24.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$49.99</b></div><div class="pc-row"><span>Margin</span><em>50%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/cathammock.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Cat Window Hammock</div><div class="pc-row"><span>Supplier cost</span><b>$12.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$38.99</b></div><div class="pc-row"><span>Margin</span><em>67%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/galaxy.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Galaxy Star Projector</div><div class="pc-row"><span>Supplier cost</span><b>$8.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$26.99</b></div><div class="pc-row"><span>Margin</span><em>67%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/sunrise.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Sunrise Alarm Clock</div><div class="pc-row"><span>Supplier cost</span><b>$16.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$49.99</b></div><div class="pc-row"><span>Margin</span><em>66%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/mug.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Self-Stirring Mug</div><div class="pc-row"><span>Supplier cost</span><b>$12.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$36.99</b></div><div class="pc-row"><span>Margin</span><em>65%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/mic.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Vlogging Microphone</div><div class="pc-row"><span>Supplier cost</span><b>$9.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$29.99</b></div><div class="pc-row"><span>Margin</span><em>67%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/iceroller.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Ice Roller Massager</div><div class="pc-row"><span>Supplier cost</span><b>$4.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$29.99</b></div><div class="pc-row"><span>Margin</span><em>83%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/sleep.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Sleep Sound Machine</div><div class="pc-row"><span>Supplier cost</span><b>$14.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$44.99</b></div><div class="pc-row"><span>Margin</span><em>67%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/puppy.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Puppy Night Light</div><div class="pc-row"><span>Supplier cost</span><b>$12.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$38.99</b></div><div class="pc-row"><span>Margin</span><em>67%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/vacuum.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Handheld Car Vacuum</div><div class="pc-row"><span>Supplier cost</span><b>$13.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$41.99</b></div><div class="pc-row"><span>Margin</span><em>67%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/jellyfish.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Jellyfish Lamp + Speaker</div><div class="pc-row"><span>Supplier cost</span><b>$24.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$49.99</b></div><div class="pc-row"><span>Margin</span><em>50%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/cathammock.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Cat Window Hammock</div><div class="pc-row"><span>Supplier cost</span><b>$12.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$38.99</b></div><div class="pc-row"><span>Margin</span><em>67%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/galaxy.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Galaxy Star Projector</div><div class="pc-row"><span>Supplier cost</span><b>$8.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$26.99</b></div><div class="pc-row"><span>Margin</span><em>67%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/sunrise.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Sunrise Alarm Clock</div><div class="pc-row"><span>Supplier cost</span><b>$16.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$49.99</b></div><div class="pc-row"><span>Margin</span><em>66%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/mug.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Self-Stirring Mug</div><div class="pc-row"><span>Supplier cost</span><b>$12.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$36.99</b></div><div class="pc-row"><span>Margin</span><em>65%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/mic.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Vlogging Microphone</div><div class="pc-row"><span>Supplier cost</span><b>$9.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$29.99</b></div><div class="pc-row"><span>Margin</span><em>67%</em></div></div></div><div class="pc"><div class="pc-img"><img src="img/products/iceroller.webp" alt="" loading="eager" decoding="async"><span class="pc-sup">✓ Supplier secured</span></div><div class="pc-body"><div class="pc-name">Ice Roller Massager</div><div class="pc-row"><span>Supplier cost</span><b>$4.99</b></div><div class="pc-row"><span>Sells for</span><b class="g">$29.99</b></div><div class="pc-row"><span>Margin</span><em>83%</em></div></div></div></div></div>
 
       <button class="cta pulse" onclick="fromLanding(event)">Let's Get To Work 💰</button>
       <p class="cta-note">Takes <b>under 60 seconds</b> · no card needed to see your store</p>
 
       <div class="avatars">
         <div class="av-stack">
-          <div class="av">🧔</div><div class="av">👩</div><div class="av">👨‍🦱</div><div class="av">👩‍🦰</div>
+          <div class="av">🧔<img src="img/people/p1.webp" alt="" onerror="this.remove()"></div><div class="av">👩<img src="img/people/p2.webp" alt="" onerror="this.remove()"></div><div class="av">👨‍🦱<img src="img/people/p3.webp" alt="" onerror="this.remove()"></div><div class="av">👩‍🦰<img src="img/people/p4.webp" alt="" onerror="this.remove()"></div>
         </div>
         <p><b>319 people</b> started a store this week</p>
       </div>
@@ -2339,13 +2488,27 @@ window.spBuyLead = function(txid, key){
       </div>
     </section>
 
+    <!-- ======================= 3b · A TYPICAL TUESDAY (lifestyle, after the time question) ======================= -->
+    <section class="screen" id="s-tuesday">
+      <h2>🏝️ Imagine waking up<br><span class="gold-text">without an alarm clock.</span></h2>
+      <p class="sub">A typical Tuesday with an AI store:</p>
+      <div class="tl">
+        <div class="tl-item" id="tl1"><span class="tl-ico">☀️</span><div class="tl-body"><div class="tl-time">9:15 AM <em>· in bed</em></div><div class="tl-text">Wake up naturally with the sun.</div><div class="tl-notif"><span class="tl-app">S</span><span><small>Shopify · 1 new order</small><b>+$36.99 while you slept.</b></span></div></div></div>
+        <div class="tl-item" id="tl2"><span class="tl-ico">🍽️</span><div class="tl-body"><div class="tl-time">1:30 PM <em>· long lunch</em></div><div class="tl-text">Catching up with a friend. <span>No inbox. No boss watching the clock.</span></div></div></div>
+        <div class="tl-item" id="tl3"><span class="tl-ico">⚡</span><div class="tl-body"><div class="tl-time">4:45 PM <em>· total autopilot</em></div><div class="tl-text">Your phone buzzes again: 2 more orders. <span>The supplier packs and ships. You never touch a box.</span></div></div></div>
+      </div>
+      <div class="tl-note" id="tlNote">No more trading hours for a paycheck — you own <b>a store that works 24/7 for you.</b></div>
+      <button class="cta pulse" id="tlCta" onclick="go('s-q4',{fx:'ripple'})">Goals →</button>
+      <p class="disclaim">An illustration of the lifestyle, not an income claim. Results vary and depend on your product, effort and market. Many stores make no money.</p>
+    </section>
+
     <!-- ======================= 5 · Q4 DROPSHIPPING ======================= -->
     <section class="screen" id="s-q4">
       <div class="kicker" style="align-self:center">Question 4 of 5</div>
       <h2>Do you know what dropshipping is?</h2>
       <p class="sub">It's the engine behind your store — takes 20 seconds to master.</p>
       <div class="opts">
-        <button class="opt" onclick="answer(this,'ds','Knows dropshipping','🎓',{next:'s-q5'})">
+        <button class="opt" onclick="answer(this,'ds','Knows dropshipping','🎓',{next:'s-compare'})">
           <span class="opt-ico">🎓</span>
           <span class="opt-body"><span class="opt-title">Yep, I know how it works</span><span class="opt-sub">Customer orders → supplier ships → I keep profit</span></span>
           <span class="opt-check">✓</span>
@@ -2391,7 +2554,46 @@ window.spBuyLead = function(txid, key){
         <span class="money">$39.99</span><span class="eq">−</span><span class="cost">$11.20</span><span class="eq">=</span><span class="final" id="dsProfit">$0.00</span><span class="eq">profit 🎉</span>
       </div>
 
-      <button class="cta" onclick="go('s-q5',{fx:'brain'})">Ohhh, got it! 🤯</button>
+      <button class="cta" onclick="go('s-compare',{fx:'brain'})">Ohhh, got it! 🤯</button>
+    </section>
+
+    <!-- ======================= 4b · THE UNFAIR ADVANTAGE (comparison) ======================= -->
+    <section class="screen" id="s-compare">
+      <div class="kicker gold" style="align-self:center">✦ The unfair advantage</div>
+      <h2>Building it yourself vs<br><span class="grad-text">the AI store</span></h2>
+      <p class="sub">Why smart beginners stopped doing it the hard way…</p>
+      <div class="cmpx">
+        <div class="cmp-col old" id="cmpOld">
+          <div class="cmp-head">✕ Doing it yourself</div>
+          <div class="cmp-row"><small>Product</small><s>Guess, and hope</s></div>
+          <div class="cmp-row"><small>Time to launch</small><s>3–6 weeks of nights</s></div>
+          <div class="cmp-row"><small>Upfront</small><s>$300+ in themes, apps &amp; courses</s></div>
+        </div>
+        <div class="cmp-col new" id="cmpNew">
+          <div class="cmp-win">🏆 WINNER</div>
+          <div class="cmp-head">✓ AI store</div>
+          <div class="cmp-row"><small>Product</small><b>One people already buy, supplier locked in</b></div>
+          <div class="cmp-row"><small>Time to launch</small><b>About 60 seconds</b></div>
+          <div class="cmp-row"><small>Upfront</small><b>$20 — after you've seen it</b></div>
+        </div>
+      </div>
+      <div class="tl-note" id="cmpNote"><b>You see the finished store before you pay a cent.</b> Don't love it? You walk — no charge.</div>
+      <button class="cta pulse" onclick="go('s-proof',{fx:'ripple'})">This Makes So Much Sense →</button>
+      <p class="cta-note">No card needed to see your store</p>
+    </section>
+
+    <!-- ======================= 4c · THE NETWORK (proof) ======================= -->
+    <section class="screen" id="s-proof">
+      <div class="kicker green" style="align-self:center"><span class="dot"></span> The network</div>
+      <h2><span class="gold-text">2,400+ stores</span> built by<br>everyday people.</h2>
+      <p class="sub">Most started with no audience and no e-commerce experience.</p>
+      <div class="pf-card">
+        <div class="pf-avs"><span>🧔<img src="img/people/p1.webp" alt="" loading="lazy" onerror="this.remove()"></span><span>👩<img src="img/people/p2.webp" alt="" loading="lazy" onerror="this.remove()"></span><span>👨‍🦱<img src="img/people/p3.webp" alt="" loading="lazy" onerror="this.remove()"></span><span>👩‍🦰<img src="img/people/p4.webp" alt="" loading="lazy" onerror="this.remove()"></span><span>👨‍🦳<img src="img/people/p5.webp" alt="" loading="lazy" onerror="this.remove()"></span><span>👩🏽<img src="img/people/p6.webp" alt="" loading="lazy" onerror="this.remove()"></span><span>👨🏾<img src="img/people/p7.webp" alt="" loading="lazy" onerror="this.remove()"></span></div>
+        <div class="pf-num">2,400+</div>
+      </div>
+      <div class="pf-live" id="pfLive"><i></i><span id="pfLiveTxt"><b>319 people</b> started a store this week</span></div>
+      <div class="pf-quote" id="pfQuote" style="display:none"></div>
+      <button class="cta pulse" onclick="go('s-q5',{fx:'ripple'})">Continue →</button>
     </section>
 
     <!-- ======================= 6 · Q5 REVENUE ======================= -->
@@ -2400,28 +2602,86 @@ window.spBuyLead = function(txid, key){
       <h2>How much does your <span class="gold-text">dream store</span> make per month?</h2>
       <p class="sub">Dream honestly. The AI is about to show you exactly what it takes.</p>
       <div class="opts">
-        <button class="opt" onclick="answer(this,'rev','5000','💰',{next:'s-reality'})">
+        <button class="opt" onclick="answer(this,'rev','5000','💰',{next:'s-why'})">
           <span class="opt-ico">💰</span>
           <span class="opt-body"><span class="opt-title">$5,000 / month</span><span class="opt-sub">A serious side income</span></span>
           <span class="opt-check">✓</span>
         </button>
-        <button class="opt" onclick="answer(this,'rev','10000','🚀',{next:'s-reality'})">
+        <button class="opt" onclick="answer(this,'rev','10000','🚀',{next:'s-why'})">
           <span class="opt-ico">🚀</span>
           <span class="opt-body"><span class="opt-title">$10,000 / month</span><span class="opt-sub">Goodbye, day job</span></span>
           <span class="opt-check">✓</span>
         </button>
-        <button class="opt" onclick="answer(this,'rev','25000','💎',{next:'s-reality'})">
+        <button class="opt" onclick="answer(this,'rev','25000','💎',{next:'s-why'})">
           <span class="opt-ico">💎</span>
           <span class="opt-body"><span class="opt-title">$25,000 / month</span><span class="opt-sub">Now we're talking</span></span>
           <span class="opt-check">✓</span>
         </button>
-        <button class="opt" onclick="answer(this,'rev','50000','👑',{next:'s-reality'})">
+        <button class="opt" onclick="answer(this,'rev','50000','👑',{next:'s-why'})">
           <span class="opt-ico">👑</span>
           <span class="opt-body"><span class="opt-title">$50,000+ / month</span><span class="opt-sub">Empire mode activated</span></span>
           <span class="opt-check">✓</span>
         </button>
       </div>
       <p class="disclaim">This is your ambition, not a projection or promise. We don't guarantee any income — results depend on your effort, budget &amp; market, and many stores earn little or nothing.</p>
+    </section>
+
+    <!-- ======================= 6b · YOUR BIG WHY ======================= -->
+    <section class="screen" id="s-why">
+      <div class="kicker gold" style="align-self:center">Your big why</div>
+      <h2>What changes when you hit <span class="gold-text" id="whyGoal">$5,000</span> a month?</h2>
+      <p class="sub">What's the real reason you want this?</p>
+      <div class="opts">
+        <button class="opt" onclick="answer(this,'why','Wipe out money stress','😮‍💨')">
+          <span class="opt-ico">😮‍💨</span>
+          <span class="opt-body"><span class="opt-title">Wipe out money stress</span><span class="opt-sub">Bills paid without checking my bank account</span></span>
+          <span class="opt-check">✓</span>
+        </button>
+        <button class="opt" onclick="answer(this,'why','Leave my 9-to-5 behind','🚪')">
+          <span class="opt-ico">🚪</span>
+          <span class="opt-body"><span class="opt-title">Leave my 9-to-5 behind</span><span class="opt-sub">No more alarm clocks or answering to a boss</span></span>
+          <span class="opt-check">✓</span>
+        </button>
+        <button class="opt" onclick="answer(this,'why','Take care of my family','👨‍👩‍👧')">
+          <span class="opt-ico">👨‍👩‍👧</span>
+          <span class="opt-body"><span class="opt-title">Take care of my family</span><span class="opt-sub">Never have to say "we can't afford that"</span></span>
+          <span class="opt-check">✓</span>
+        </button>
+        <button class="opt" onclick="answer(this,'why','Prove I could do it','🏆')">
+          <span class="opt-ico">🏆</span>
+          <span class="opt-body"><span class="opt-title">Prove I could do it</span><span class="opt-sub">Show everyone who doubted me I was right</span></span>
+          <span class="opt-check">✓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================= 6c · THE FIRST WIN ======================= -->
+    <section class="screen" id="s-reward">
+      <div class="kicker gold" style="align-self:center">The first win</div>
+      <h2>And how will you <span class="grad-text">reward yourself?</span></h2>
+      <p class="sub">When those first payouts hit your bank, what's step one?</p>
+      <div class="opts">
+        <button class="opt" onclick="answer(this,'reward','Book that dream vacation','✈️')">
+          <span class="opt-ico">✈️</span>
+          <span class="opt-body"><span class="opt-title">Book that dream vacation</span><span class="opt-sub">Flights booked, beachside with zero stress</span></span>
+          <span class="opt-check">✓</span>
+        </button>
+        <button class="opt" onclick="answer(this,'reward','Spoil the people I love','🎁')">
+          <span class="opt-ico">🎁</span>
+          <span class="opt-body"><span class="opt-title">Spoil the people I love</span><span class="opt-sub">Dinners and gifts without checking prices</span></span>
+          <span class="opt-check">✓</span>
+        </button>
+        <button class="opt" onclick="answer(this,'reward','Buy that wishlist item','🛍️')">
+          <span class="opt-ico">🛍️</span>
+          <span class="opt-body"><span class="opt-title">Buy that wishlist item</span><span class="opt-sub">Something I've delayed buying for years</span></span>
+          <span class="opt-check">✓</span>
+        </button>
+        <button class="opt" onclick="answer(this,'reward','Lock it into savings','🏦')">
+          <span class="opt-ico">🏦</span>
+          <span class="opt-body"><span class="opt-title">Lock it into savings</span><span class="opt-sub">Kill off debt and build a safety net</span></span>
+          <span class="opt-check">✓</span>
+        </button>
+      </div>
     </section>
 
     <!-- ======================= 7 · REALITY CHECK ======================= -->
@@ -2441,10 +2701,36 @@ window.spBuyLead = function(txid, key){
         <div class="fact" id="f3"><span class="f-ico">🛍️</span><span>While you read this, <b id="rcWhile">~$3.4M</b> was spent online</span></div>
       </div>
 
-      <div class="verdict" id="verdict">✓ THE MATH IS SIMPLE — THE WORK IS YOURS</div>
+      <div class="verdict" id="verdict">✓ THE MATH WORKS — NOW WILL YOU?</div>
 
-      <button class="cta pulse" id="rcCta" style="visibility:hidden" onclick="go('s-blueprint',{fx:'ripple'})">Show Me The Game Plan 🗺️</button>
+      <button class="cta pulse" id="rcCta" style="visibility:hidden" onclick="go('s-market',{fx:'ripple'})">Show Me The Game Plan 🗺️</button>
       <p class="disclaim">This screen shows the math behind the goal you picked — what it would take, not what you'll make. Getting daily sales requires real marketing effort and spend, many stores never get there, and no income is guaranteed.</p>
+    </section>
+
+    <!-- ======================= 7b · DID YOU KNOW (the market) ======================= -->
+    <section class="screen" id="s-market">
+      <div class="kicker gold" style="align-self:center">✦ Did you know?</div>
+      <h2>Shopping is moving online<br><span class="gold-text">— fast.</span></h2>
+      <p class="sub">Online sales passed <b>$6 trillion</b> last year and are heading toward <b>$8 trillion by 2028</b>. Your store sells into exactly this.</p>
+      <div class="mk-chart">
+        <svg viewBox="0 0 320 150" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="mkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC93C" stop-opacity=".35"/><stop offset="1" stop-color="#FFC93C" stop-opacity="0"/></linearGradient></defs>
+          <path id="mkArea" d="M10,130 C90,124 150,112 200,88 S280,58 300,50 L300,140 L10,140 Z" fill="url(#mkFill)" opacity="0"/>
+          <path id="mkLine" d="M10,130 C90,124 150,112 200,88 S280,58 300,50" fill="none" stroke="#FFC93C" stroke-width="3" stroke-linecap="round"/>
+          <circle id="mkDot0" cx="10" cy="130" r="4" fill="#0B1220" stroke="#FFC93C" stroke-width="2.5"/>
+          <circle id="mkDot1" cx="300" cy="50" r="6" fill="#FFC93C" stroke="#0B1220" stroke-width="2" opacity="0"/>
+        </svg>
+        <div class="mk-here" id="mkHere">YOU ARE HERE</div>
+        <div class="mk-end" id="mkEnd"><small>2028</small><b>$8T</b></div>
+      </div>
+      <div class="mk-stats">
+        <div><b id="mkS1">0%</b><small>growth per year</small></div>
+        <div><b id="mkS2">$0T</b><small>market by 2028</small></div>
+        <div><b>24/7</b><small>your store never closes</small></div>
+      </div>
+      <p class="sub" style="font-size:.9rem;color:var(--text);margin:14px auto 18px"><b>Your store sells exactly this kind of product</b>, and it can run while you're at your day job.</p>
+      <button class="cta pulse" onclick="go('s-blueprint',{fx:'ripple'})">Show Me The Game Plan 🗺️</button>
+      <p class="disclaim">Source: Statista and eMarketer global retail e-commerce forecasts. Market size is not an income claim.</p>
     </section>
 
     <!-- ======================= 8 · BLUEPRINT ======================= -->
@@ -2497,13 +2783,19 @@ window.spBuyLead = function(txid, key){
       <div class="cost-card" id="cc1">
         <div class="cost-top"><span class="cost-ico">🤖</span><b>Us — find your winning product + build your entire store</b></div>
         <div class="cost-price"><span class="gold-text">$20</span><span class="cost-per">one-time</span></div>
-        <p class="cost-sub">And you see your store <b>fully built before you pay</b>. Don't love it? You never pay a cent.</p>
+        <p class="cost-sub">You see it <b>fully built before you pay</b>. Don't love it? You never pay a cent.</p>
+      </div>
+
+      <div class="cost-card bonus" id="cc1b">
+        <div class="cost-top"><span class="cost-ico">🎬</span><b>Launch Missions training <em class="cost-bonus">BONUS</em></b></div>
+        <div class="cost-price"><span class="gold-text">FREE</span><span class="cost-per"><s>$97</s> · included</span></div>
+        <p class="cost-sub">Step-by-step videos to your first sale — no camera, no ad spend.</p>
       </div>
 
       <div class="cost-card" id="cc2">
         <div class="cost-top"><span class="cost-ico">🌐</span><b>Shopify — hosts your store, runs checkout, processes every order</b></div>
         <div class="cost-price"><span class="grad-text">$1<span class="cost-per" style="font-size:1rem">/mo</span></span><span class="cost-per">your first 3 months</span></div>
-        <p class="cost-sub"><b>Cancel anytime</b>, no contract · paid to Shopify, not us. That's the entire internet-side of your business.</p>
+        <p class="cost-sub"><b>Cancel anytime</b>, no contract · paid to Shopify, not us.</p>
       </div>
 
       <div class="cost-total" id="ccTotal">
@@ -2512,7 +2804,7 @@ window.spBuyLead = function(txid, key){
         <span class="ct-note">That's the whole thing. No other fees from us — ever.</span>
       </div>
 
-      <button class="cta gold pulse" onclick="startScan(event)">$21? Let's find my product 🔍</button>
+      <button class="cta gold pulse" onclick="go('s-guarantee',{fx:'ripple'})">$21? Let's find my product 🔍</button>
       <p class="cta-note">The AI will match products to <b>your 5 answers</b></p>
       <p class="disclaim" style="margin-top:8px">After your first 3 months, Shopify's standard hosting is $39/mo — cancel anytime. Your only other costs are ones you choose later (like any advertising you decide to run). Supplier products are paid per-order, only after a customer pays you first. We may earn a commission from Shopify when you sign up through us — at no cost to you.</p>
     </section>
@@ -2704,10 +2996,9 @@ window.spBuyLead = function(txid, key){
     <!-- The build screen completes in place: same phone, same position, now
          scrollable. The progress chip becomes the claim button (fixed bar
          below). Everything else lives under the fold. -->
-    <section class="screen" id="s-preview" style="padding-bottom:235px">
-      <div class="kicker gold" style="align-self:center"><span class="dot"></span> Build complete · Store #<span id="buildNo">2,417</span></div>
-      <h2><span class="grad-text" id="pvProdName">Your store</span> isn't a mockup.<br>It's <span class="gold-text">built — and it's yours.</span></h2>
-      <p class="sub" style="margin-bottom:10px;font-size:.86rem">Here's the store the AI just built for you — real products, real supplier, live on every device 👇</p>
+    <section class="screen" id="s-preview" style="padding-bottom:104px">
+      <div class="resv-pill"><span>🔒 Store reserved</span><b id="resvTimerTop">15:00</b></div>
+      <h2 style="margin-top:8px"><span class="grad-text" id="pvProdName">Your store</span> is built &amp; ready to sell.<br><span class="gold-text">All you have to do is claim it.</span></h2>
 
       <!-- DEVELOPER: the three device screens are filled automatically by runPreview():
            DropStart preview_image → panning image · PREVIEW_URL → iframes · fallback → mock store. -->
@@ -2734,17 +3025,14 @@ window.spBuyLead = function(txid, key){
         <!-- offer stack: everything the $20 buys, revealed row by row -->
         <div class="offer" id="offer">
           <div class="offer-title">🎁 EVERYTHING INSIDE <span id="offerBrand">YOUR STORE</span></div>
-          <div class="offer-row"><span class="ic">🏪</span><span class="tx"><b>Custom store, built around <span id="offerProd">your product</span></b><span>Your own branded storefront — not a template</span></span><span class="val">$499</span></div>
-          <div class="offer-row"><span class="ic">✍️</span><span class="tx"><b>AI-written product page</b><span>Title, description, benefits, FAQ &amp; reviews layout</span></span><span class="val">$299</span></div>
-          <div class="offer-row"><span class="ic">📦</span><span class="tx"><b>Supplier connected &amp; product locked in</b><span>Ships direct to your customers, tracked</span></span><span class="val">$199</span></div>
-          <div class="offer-row"><span class="ic">💳</span><span class="tx"><b>Checkout, payments &amp; shipping set up</b><span>Cards, Apple Pay, tax and shipping rules</span></span><span class="val">$99</span></div>
-          <div class="offer-row"><span class="ic">📱</span><span class="tx"><b>Live on phone, tablet &amp; desktop</b><span>Fast, mobile-first, ready for ads</span></span><span class="val inc">INCLUDED</span></div>
-          <div class="offer-row"><span class="ic">💰</span><span class="tx"><b>Built-in margin per sale</b><span>List price minus supplier cost</span></span><span class="val gold" id="eqProfit">$0.00</span></div>
-          <div class="offer-total"><span>Total value</span><s>$1,096</s></div>
-          <div class="offer-today"><span class="lbl">Yours today<small>one-time · no subscription to us</small></span><span class="price">$20</span></div>
-          <div class="offer-save">✓ You save $1,076 (98%) · 30-day money-back guarantee</div>
+          <div class="offer-row"><span class="ic">🏪</span><span class="tx"><b>Custom store around <span id="offerProd">your product</span></b><span>Margin per sale <b class="eq" id="eqProfit">$0.00</b> · price minus supplier cost</span></span><span class="val">$499</span></div>
+          <div class="offer-row"><span class="ic">✍️</span><span class="tx"><b>Product page, checkout &amp; payments</b><span>AI copy, reviews, cards, Apple Pay, tax &amp; shipping</span></span><span class="val">$398</span></div>
+          <div class="offer-row"><span class="ic">📦</span><span class="tx"><b>Supplier connected &amp; locked in</b><span>Ships direct to your customers, tracked</span></span><span class="val">$199</span></div>
+          <div class="offer-row"><span class="ic">📱</span><span class="tx"><b>Live on phone, tablet &amp; desktop</b><span>Mobile-first, ready for ads</span></span><span class="val inc">INCLUDED</span></div>
+          <div class="offer-row bonus"><span class="ic">🎬</span><span class="tx"><b>Launch Missions training <em>BONUS</em></b><span>Step-by-step videos in your members area</span></span><span class="val free">FREE<small>$97</small></span></div>
+          <div class="offer-total"><span>Total value <s>$1,193</s></span><b>Only $20!</b></div>
         </div>
-        <p class="disclaim" style="margin-top:6px;max-width:none">Margin per sale = suggested price minus supplier cost, before ad costs, payment fees, taxes and refunds. It's a fact about this product's pricing, not an earnings claim or projection. Sales are never guaranteed; many new stores make little or nothing, and results depend entirely on your own effort.</p>
+        <p class="disclaim" style="margin-top:5px;max-width:none">One-time payment · 30-day money-back guarantee. Margin = suggested price minus supplier cost, before fees, taxes, refunds and ad costs; a pricing fact, not an earnings claim. Sales are never guaranteed.</p>
     </section>
 
     <!-- ================ 13b · VIDEO ADS UPSELL (post-purchase) ================
@@ -2771,14 +3059,8 @@ window.spBuyLead = function(txid, key){
     </section>
 
     <section class="screen" id="s-seo" style="justify-content:flex-start">
-      <div class="kicker gold" style="align-self:center"><span class="dot"></span> LAUNCH STEP 1 · SEARCH VISIBILITY</div>
-      <h2>Shoppers are googling <span class="grad-text lsName">your product</span> right now.</h2>
-      <div style="margin:2px 0 10px">
-        <div class="scanline">🔍 Scanning Google for “<span class="lsNameLower">your product</span>”…</div>
-        <div class="scanline">📈 <b class="g">Live demand</b>&nbsp;· buyers are searching for it every day</div>
-        <div class="scanline">🏪 <b class="g">Competing stores</b>&nbsp;already rank — and take those sales</div>
-        <div class="scanline">👻 <b class="r"><span class="lsBrand">Your store</span>: invisible</b>&nbsp;— zero pages indexed</div>
-      </div>
+      <h2 style="margin-top:14px">Shoppers are googling <span class="grad-text lsName">your product</span> right now.</h2>
+      <p class="sub" style="margin:6px auto 14px;font-size:.95rem"><b class="lsBrand">Your store</b> isn't on Google yet. The AI can fix that.</p>
       <div class="serp">
         <div class="sbar">🔍 <span class="lsNameLower">your product</span></div>
         <div class="r ghost"><div class="u">competitor-store.com</div><div class="t">Top Rated — Shop Online</div><div class="d">Fast shipping · thousands sold… ★★★★☆</div></div>
@@ -2786,12 +3068,11 @@ window.spBuyLead = function(txid, key){
         <div class="r ghost"><div class="u">megadeals-outlet.com</div><div class="t">Discount Listings — Compare Prices</div><div class="d">Hundreds of sellers, slow shipping…</div></div>
         <div class="serp-note">Illustration of an optimized listing — rankings are never guaranteed</div>
       </div>
-      <p class="sub" style="margin:12px auto 4px;font-size:.86rem">The AI can hand-optimize every title, description and image tag on <b class="lsBrand">your store</b> and <strong>submit it straight to Google's index</strong> — the work agencies bill $500+ for.</p>
-      <div class="ads-value" style="margin:6px 0 0"><span>🔎 Every page optimized</span><span>🏷️ Meta + image tags</span><span>📬 Submitted to Google</span></div>
+      <p class="sub" style="margin:16px auto 0;font-size:.92rem">Every page on <b class="lsBrand">your store</b> optimized and submitted to Google's index. Done for you, <b>$29 one-time</b>.</p>
       <div class="cta-dock">
         <button class="cta gold pulse" id="seoBtn" onclick="lsSeoBuy(this)">Make My Store Findable — $29 🔎</button>
-        <p class="cta-note">One click charges a one-time <b>$29</b> to your card on file · covered by the <a href="/refund-policy" target="_blank" style="color:inherit;text-decoration:underline">30-day money-back guarantee</a></p>
-        <a href="#" class="oto-decline" onclick="return lsSeoSkip(event)">Skip — launch invisible while competitors stay on page 1</a>
+        <p class="cta-note">Charged to your card on file · <a href="/refund-policy" target="_blank" style="color:inherit;text-decoration:underline">30-day money-back guarantee</a></p>
+        <a href="#" class="oto-no" id="seoNo" onclick="return lsSeoSkip(event)">No thanks — continue to my store →</a>
       </div>
     </section>
 
@@ -2854,9 +3135,33 @@ window.spBuyLead = function(txid, key){
       </div>
 
       <div class="cta-dock">
-        <button type="button" class="cta gold pulse" onclick="upsellYes()">Yes! Send Me All 10 Ads — $49</button>
-        <p class="cta-note">One click charges a one-time <b>$49</b> to your card on file · not a subscription · covered by the <a href="/refund-policy" target="_blank" style="color:inherit;text-decoration:underline">30-day money-back guarantee</a></p>
-        <a href="#" class="oto-decline" onclick="upsellNo(event)">No thanks — I'll create my own ads</a>
+        <button type="button" class="cta gold pulse" id="adsBtn" onclick="upsellYes()">Yes! Send Me All 10 Ads — $19</button>
+        <p class="cta-note">One click charges a one-time <b>$19</b> to your card on file · not a subscription · <a href="/refund-policy" target="_blank" style="color:inherit;text-decoration:underline">30-day money-back guarantee</a></p>
+        <a href="#" class="oto-no" id="adsNo" onclick="return upsellNo(event)">No thanks — I'll make my own ads →</a>
+      </div>
+    </section>
+
+    <!-- ====== 13c2 · UNLIMITED AI STORES — $39 once, every store after this one is free ====== -->
+    <section class="screen" id="s-unlimited" style="justify-content:flex-start">
+      <h2 style="margin-top:10px">One store is a bet.<br><span class="grad-text">Unlimited</span> is a business.</h2>
+      <p class="sub" style="margin:6px auto 10px;font-size:.93rem">Come back any time. The AI finds the product, builds the store and unlocks it. <b>Free, forever.</b></p>
+      <div class="ul-stage" id="ulStage">
+        <div class="ul-card mine live" id="ulMine" style="--acc:#5B8DEF"><div class="ul-top"><i></i><i></i><i></i><span class="ul-url"><span class="lsSlug">yourstore</span>.myshopify.com</span></div><div class="ul-nav" id="ulMineBrand">Your store</div><div class="ul-img" id="ulMineImg">🛍️</div><div class="ul-body"><div class="ul-name" id="ulMineName">Your product</div><div class="ul-stars">★★★★★</div><div class="ul-price">$<span id="ulMinePrice">39.99</span></div><div class="ul-btn">Add to cart</div></div><span class="ul-badge">LIVE · yours</span></div>
+        <div class="ul-card" style="--acc:#7C3AED" data-brand="nebula-nights"><div class="ul-top"><i></i><i></i><i></i><span class="ul-url">nebula-nights.myshopify.com</span></div><div class="ul-nav">Nebula Nights</div><div class="ul-img"><img src="img/stores/galaxy.webp" alt="" loading="lazy" decoding="async"></div><div class="ul-body"><div class="ul-name">Galaxy Projector</div><div class="ul-stars">★★★★★</div><div class="ul-price">$26.99 <s>$44.99</s></div><div class="ul-btn">Add to cart</div></div><span class="ul-badge">Building…</span><div class="ul-prog"><i></i></div></div>
+        <div class="ul-card" style="--acc:#2F6FED" data-brand="brew-and-co"><div class="ul-top"><i></i><i></i><i></i><span class="ul-url">brew-and-co.myshopify.com</span></div><div class="ul-nav">Brew &amp; Co</div><div class="ul-img"><img src="img/stores/mug.webp" alt="" loading="lazy" decoding="async"></div><div class="ul-body"><div class="ul-name">Self-Stirring Mug</div><div class="ul-stars">★★★★★</div><div class="ul-price">$36.99 <s>$49.99</s></div><div class="ul-btn">Add to cart</div></div><span class="ul-badge">Building…</span><div class="ul-prog"><i></i></div></div>
+        <div class="ul-card" style="--acc:#C2608F" data-brand="glow-theory"><div class="ul-top"><i></i><i></i><i></i><span class="ul-url">glow-theory.myshopify.com</span></div><div class="ul-nav">Glow Theory</div><div class="ul-img"><img src="img/stores/iceroller.webp" alt="" loading="lazy" decoding="async"></div><div class="ul-body"><div class="ul-name">Ice Roller</div><div class="ul-stars">★★★★★</div><div class="ul-price">$29.99 <s>$44.99</s></div><div class="ul-btn">Add to cart</div></div><span class="ul-badge">Building…</span><div class="ul-prog"><i></i></div></div>
+        <div class="ul-more" id="ulMore">+ as many as you want</div>
+      </div>
+      <div class="ul-math" id="ulMath">
+        <div class="ul-row"><span>Your store today</span><b>$20</b></div>
+        <div class="ul-row"><span>Every store after this one</span><b><s>$20</s> <em>$0</em></b></div>
+        <div class="ul-row big"><span>Unlimited AI Stores</span><b>$39 <small>once</small></b></div>
+        <div class="ul-note">Pays for itself on your second store.</div>
+      </div>
+      <div class="cta-dock">
+        <button class="cta gold pulse" id="ulBtn" onclick="ulYes(this)">Unlock Unlimited Stores — $39 ♾️</button>
+        <p class="cta-note">One click charges a one-time <b>$39</b> to your card on file · not a subscription · <a href="/refund-policy" target="_blank" style="color:inherit;text-decoration:underline">30-day money-back guarantee</a></p>
+        <a href="#" class="oto-no" id="ulNo" onclick="return ulNo(event)">No thanks — one store is enough for now →</a>
       </div>
     </section>
 
@@ -3035,7 +3340,7 @@ const UPSELL_VIDEO = { account: '3a8aba91-b169-4e7a-99d8-473e149dd22d', player: 
    false → the legacy $299 VSL (s-upsell, /api/upsell299). Preview screens
    without checkout anytime with ?upsellpreview=1. */
 const UPSELL_ADS = true;
-const UPSELL_ADS_PRICE = 49;
+const UPSELL_ADS_PRICE = 19;
 /* $20 ONE-TIME unlock (replaces the $1 trial + $49/mo sub). LIVE.
    The charge runs on OUR Stripe via /api/unlock20; verified same-account
    with DropStart's own sessions, and dsFinalize falls back to the direct
@@ -3278,7 +3583,7 @@ let streakCount = 0;
 
 const PROGRESS = {
   's-landing':4,'s-intro':10,'s-q1':20,'s-q2':29,'s-q3':38,'s-q4':46,
-  's-dropship':51,'s-guarantee':78,'s-q5':56,'s-reality':64,'s-blueprint':72,'s-scan':80,
+  's-tuesday':40,'s-dropship':49,'s-compare':51,'s-proof':53,'s-q5':56,'s-why':58,'s-reward':60,'s-reality':64,'s-market':68,'s-blueprint':72,'s-guarantee':78,'s-scan':80,
   's-pick':87,'s-email':91,'s-build':95,'s-preview':98,'s-upsell':99,'s-upsell-ads':99,
   's-launch1':99,'s-seo':99,'s-vsl199':99,'s-addons':99,'s-agents':99,'s-agent':99,'s-done':100
 };
@@ -3355,7 +3660,7 @@ function goBack(){
 }
 
 function updateBack(){
-  const noBack = ['s-landing','s-scan','s-pick','s-build','s-preview','s-upsell','s-upsell-ads','s-launch1','s-seo','s-vsl199','s-addons','s-agents','s-agent','s-done'];
+  const noBack = ['s-landing','s-scan','s-pick','s-build','s-preview','s-upsell','s-upsell-ads','s-unlimited','s-launch1','s-seo','s-vsl199','s-addons','s-agents','s-agent','s-done'];
   document.getElementById('backBtn').style.display =
     (noBack.includes(current) || !history.length) ? 'none' : 'flex';
 }
@@ -3365,6 +3670,11 @@ function onEnter(id){
   if(id==='s-intro') litDots();
   if(id==='s-dropship') runDropship();
   if(id==='s-reality') runReality();
+  if(id==='s-tuesday') runTuesday();
+  if(id==='s-compare') runCompare();
+  if(id==='s-proof') runProof();
+  if(id==='s-why') runWhy();
+  if(id==='s-market') runMarket();
   if(id==='s-blueprint') runBlueprint();
   if(id==='s-cost') runCost();
   if(id==='s-pick') enterPick();
@@ -3374,6 +3684,7 @@ function onEnter(id){
   if(id==='s-upsell-ads' && typeof runUpsellAds === 'function') runUpsellAds();
   if(id==='s-launch1' && typeof lsEnterLaunch === 'function') lsEnterLaunch();
   if(id==='s-seo' && typeof lsSeoScan === 'function') lsSeoScan();
+  if(id==='s-unlimited' && typeof ulEnter === 'function') ulEnter();
   if(id==='s-vsl199' && typeof ls199Start === 'function') ls199Start();
   if(id==='s-done' && typeof runDone === 'function') runDone();
   if(id==='s-agents' && typeof agEnterTeam === 'function') agEnterTeam();
@@ -3412,13 +3723,15 @@ function litDots(){
 /* ============================================================
    QUESTIONS
    ============================================================ */
-const NEXT_MAP = {goal:'s-q2', exp:'s-q3', time:'s-q4', ds:'s-q5', rev:'s-reality'};
+const NEXT_MAP = {goal:'s-q2', exp:'s-q3', time:'s-tuesday', ds:'s-compare', rev:'s-why', why:'s-reward', reward:'s-reality'};
 const TOASTS = {
   goal:['🎯','Goal locked in'],
   exp:['🧠','AI adjusted to your level'],
   time:['⏰','Schedule synced'],
   ds:['📦','Engine understood'],
-  rev:['🤑','Dream registered']
+  rev:['🤑','Dream registered'],
+  why:['💛','Big why locked in'],
+  reward:['🎁','First win planned']
 };
 let answering = false;
 
@@ -3448,7 +3761,7 @@ function answer(el, key, val, emoji, opts={}){
   showToast(t[0], t[1]+' ✓');
 
   const nxt = opts.next || NEXT_MAP[key];
-  setTimeout(()=>{ answering=false; go(nxt); }, window.SP_FAST ? 360 : 780);
+  setTimeout(()=>{ answering=false; go(nxt); }, window.SP_FAST ? 260 : 780);
 }
 
 function bumpStreak(){
@@ -3568,6 +3881,55 @@ function runReality(){
 /* ============================================================
    BLUEPRINT
    ============================================================ */
+/* ============================================================
+   TUESDAY · COMPARE · PROOF · WHY · MARKET (the story screens between the questions)
+   ============================================================ */
+let tlRan = false;
+function runTuesday(){
+  if(tlRan) return; tlRan = true;
+  ['tl1','tl2','tl3'].forEach((id,i)=>setTimeout(()=>{ document.getElementById(id).classList.add('in'); playPop(.8+i*.15); if(i===0){ setTimeout(()=>{ try{ playCoin(); vibrate([12,40,12]); }catch(e){} }, 500); } }, 300+i*520));
+  setTimeout(()=>{ document.getElementById('tlNote').classList.add('in'); playDing(); }, 300+3*520+100);
+}
+let cmpRan = false;
+function runCompare(){
+  if(cmpRan) return; cmpRan = true;
+  setTimeout(()=>{ document.getElementById('cmpOld').classList.add('in'); playPop(.7); }, 250);
+  setTimeout(()=>{ document.getElementById('cmpNew').classList.add('in'); playPop(1.1); vibrate(12); }, 650);
+  setTimeout(()=>{ document.getElementById('cmpNew').classList.add('won'); playTada(); confettiBurst(window.innerWidth*0.72, window.innerHeight*0.38, 60); }, 1250);
+  setTimeout(()=>{ document.getElementById('cmpNote').classList.add('in'); }, 1600);
+}
+const PROOF_QUOTE = null; // a real buyer quote {text, name} once there is one to show; nothing invented
+let pfRan = false;
+function runProof(){
+  if(pfRan) return; pfRan = true;
+  try{
+    fetch('/api/collect?live=1').then(r=>r.json()).then(j=>{
+      const n = Number(j && j.reserved_today || 0);
+      if(n >= 20){ document.getElementById('pfLiveTxt').innerHTML = '<b>' + n.toLocaleString() + ' people</b> started a store today'; }
+    }).catch(()=>{});
+  }catch(e){}
+  if(PROOF_QUOTE && PROOF_QUOTE.text){ const q = document.getElementById('pfQuote'); q.textContent = '\u201c' + PROOF_QUOTE.text + '\u201d' + (PROOF_QUOTE.name ? ' \u2014 ' + PROOF_QUOTE.name : ''); q.style.display = 'block'; }
+  setTimeout(()=>{ document.querySelectorAll('.pf-avs span').forEach((a,i)=>setTimeout(()=>a.classList.add('in'), i*90)); playPop(.9); }, 250);
+  setTimeout(()=>{ document.getElementById('pfLive').classList.add('in'); playPop(1.1); }, 1100);
+}
+function runWhy(){
+  const rev = answers.rev || '10000';
+  document.getElementById('whyGoal').textContent = '$' + Number(rev).toLocaleString();
+}
+let mkRan = false;
+function runMarket(){
+  if(mkRan) return; mkRan = true;
+  const line = document.getElementById('mkLine');
+  try{
+    const L = line.getTotalLength(); line.style.strokeDasharray = L; line.style.strokeDashoffset = L;
+    requestAnimationFrame(()=>{ line.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1)'; line.style.strokeDashoffset = 0; });
+  }catch(e){}
+  setTimeout(()=>{ document.getElementById('mkArea').style.opacity = 1; document.getElementById('mkArea').style.transition = 'opacity .8s'; }, 900);
+  setTimeout(()=>{ document.getElementById('mkHere').classList.add('in'); playPop(.9); }, 500);
+  setTimeout(()=>{ document.getElementById('mkDot1').style.opacity = 1; document.getElementById('mkEnd').classList.add('in'); playDing(); vibrate([12,40,12]); }, 1700);
+  setTimeout(()=>{ countUp(document.getElementById('mkS1'), 0, 9, 800, v=>Math.round(v)+'%'); countUp(document.getElementById('mkS2'), 0, 8, 800, v=>'$'+Math.round(v)+'T'); }, 1800);
+}
+
 let bpRan = false;
 function runBlueprint(){
   if(bpRan) return; bpRan = true;
@@ -5140,7 +5502,7 @@ let resvTick = null;
 function runGlam(p){
   // store number — feels like a production line, changes daily
   const d = new Date();
-  document.getElementById('buildNo').textContent = (2391 + d.getDate()*3 + d.getDay()).toLocaleString();
+  const bn = document.getElementById('buildNo'); if(bn) bn.textContent = (2391 + d.getDate()*3 + d.getDay()).toLocaleString();
 
   // the store's unit margin — a product-pricing fact, never projected
   // into income (compliance: no computed monthly figures, no goal tie-in)
@@ -5429,20 +5791,22 @@ function dsStartResv(reset){
   }
   resvExpired = false;
   const tEl = document.getElementById('resvTimer');
+  const tTop = document.getElementById('resvTimerTop');
   clearInterval(resvTick);
   resvTick = setInterval(()=>{
     const left = end - Date.now();
     if(left <= 0){
       clearInterval(resvTick);
       resvExpired = true;
-      tEl.textContent = 'EXPIRED';
+      tEl.textContent = 'EXPIRED'; if(tTop) tTop.textContent = 'EXPIRED';
       const b = document.querySelector('#claimBar .cta');
       if(b) b.textContent = 'Restore My Reservation 🔓';
       spLog('resv_expired');
       return;
     }
     const m = Math.floor(left/60000), sec = Math.floor(left%60000/1000);
-    tEl.textContent = m + ':' + String(sec).padStart(2,'0');
+    const txt = m + ':' + String(sec).padStart(2,'0');
+    tEl.textContent = txt; if(tTop) tTop.textContent = txt;
   }, 250);
 }
 
@@ -5592,7 +5956,8 @@ function runCost(){
   if(costRan) return; costRan = true;
   initAudio();
   setTimeout(()=>{ document.getElementById('cc1').classList.add('show'); playPop(1.0); vibrate(10); }, 250);
-  setTimeout(()=>{ document.getElementById('cc2').classList.add('show'); playPop(1.2); vibrate(10); }, 700);
+  setTimeout(()=>{ document.getElementById('cc1b').classList.add('show'); playPop(1.1); vibrate(10); }, 520);
+  setTimeout(()=>{ document.getElementById('cc2').classList.add('show'); playPop(1.2); vibrate(10); }, 800);
   setTimeout(()=>{
     document.getElementById('ccTotal').classList.add('show');
     const el = document.getElementById('ctNum');
@@ -5602,7 +5967,7 @@ function runCost(){
       coinCannon(r.left + r.width/2, r.top);
       playCoin(); playDing(); vibrate([15,50,15]);
     }, 700);
-  }, 1250);
+  }, 1350);
 }
 let pickLinkMode = false;
 /* ============================================================
@@ -5864,6 +6229,23 @@ try{
           chosen = PRODUCTS[0] || FALLBACK_PRODUCTS[0]; BX.demo = true;
           try{ initAudio(); }catch(e){}
           go('s-build');
+        } else setTimeout(wait, 150);
+      })();
+    });
+  }
+  if(/^(seo|ads|unlimited)$/.test(new URLSearchParams(location.search).get('step') || '')){
+    /* Design review links: ?step=seo | ads | unlimited open that upsell step on a demo store with checkout disabled. */
+    const which = new URLSearchParams(location.search).get('step');
+    document.addEventListener('DOMContentLoaded', () => {
+      const t0 = Date.now();
+      (function wait(){
+        const live = PRODUCTS.some(p => p && p.dsId);
+        if(live || Date.now() - t0 > 3500){
+          chosen = PRODUCTS[0] || FALLBACK_PRODUCTS[0]; BX.demo = true; upsellPreviewMode = true;
+          try{ BX.brand = bxLocalName(chosen, bxTheme(chosen)); }catch(e){}
+          try{ dsBuild = { ok:true, project_id: 0, store_name: BX.brand || '' }; }catch(e){}
+          try{ initAudio(); }catch(e){}
+          spLoadPost().then(function(){ go(which === 'seo' ? 's-seo' : which === 'ads' ? 's-upsell-ads' : 's-unlimited'); });
         } else setTimeout(wait, 150);
       })();
     });
