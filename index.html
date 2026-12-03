@@ -198,10 +198,6 @@ input{font-family:inherit}
 h1,h2{text-align:center;font-weight:800;letter-spacing:-.02em;line-height:1.14}
 h1{font-size:clamp(1.9rem,7.6vw,2.5rem);margin-bottom:14px}
 h2{font-size:clamp(1.5rem,6.2vw,1.9rem);margin-bottom:12px}
-/* A heading that opens with an emoji: iOS draws the emoji taller than the line box and clips its top at the heading edge,
-   so give the heading room above the text and let the emoji sit on its own taller line box. */
-.h2-emoji-lead{margin-top:14px;padding-top:.3em;line-height:1.3;overflow:visible}
-.h2-emoji{display:inline-block;line-height:1;vertical-align:-.06em;padding-top:.1em}
 h2.one-line{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}
 .grad-text{background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .gold-text{background:var(--grad-money);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -2517,7 +2513,7 @@ window.spBuyLead = function(txid, key){
 
     <!-- ======================= 3b · A TYPICAL TUESDAY (lifestyle, after the time question) ======================= -->
     <section class="screen" id="s-tuesday">
-      <h2 class="h2-emoji-lead"><span class="h2-emoji">🏝️</span> Imagine waking up<br><span class="gold-text">without an alarm clock.</span></h2>
+      <h2>☀️ Imagine waking up<br><span class="gold-text">without an alarm clock.</span></h2>
       <p class="sub">A typical Tuesday with an AI store:</p>
       <div class="tl">
         <div class="tl-item" id="tl1"><span class="tl-ico">☀️</span><div class="tl-body"><div class="tl-time">9:15 AM <em>· in bed</em></div><div class="tl-text">Wake up naturally with the sun.</div><div class="tl-notif"><span class="tl-app">S</span><span><small>Shopify · 1 new order</small><b>+$36.99 while you slept.</b></span></div></div></div>
